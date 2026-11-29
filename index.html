@@ -2,910 +2,2611 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="80歲糖尿病長輩三餐控糖供餐指引與中印雙語廚房菜單（印尼看護專用・可列印A4）" />
-  <title>阿嬤糖尿病三餐中印雙語廚房菜單 / Menu Harian Diabetes Nenek</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#B45309" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="80歲糖尿病長輩中印雙語三餐填寫、拍照上傳與家屬日週月查詢系統" />
+  <title>阿嬤糖尿病三餐照護通 | Jurnal Makan Nenek</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
-    @page {
-      size: A4 portrait;
-      margin: 8mm;
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #FEF9EF;
+      --border: #E7DFD3;
+      --text: #1F2937;
+      --text-sub: #4B5563;
+      --text-muted: #6B7280;
+      --accent: #B45309;
+      --accent-bright: #D97706;
+      --accent-soft: #FEF3C7;
+      --green: #047857;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --blue: #1D4ED8;
+      --blue-bg: #EFF6FF;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 41, 55, 0.06);
+      --dock-h: 68px;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #1f2937;
-      background: #ffffff;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      line-height: 1.35;
-    }
-    .page {
-      width: 194mm;
-      height: 281mm;
-      position: relative;
-      overflow: hidden;
-      page-break-after: always;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .page:last-child {
-      page-break-after: auto;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 18px);
+      overflow-x: hidden;
     }
 
-    /* Header */
-    .header {
-      border-bottom: 3px solid #d97706;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-    .header-title h1 {
-      font-size: 20px;
-      font-weight: 800;
-      color: #111827;
-      letter-spacing: 0.5px;
-    }
-    .header-title .sub-id {
-      font-size: 13px;
-      font-weight: 700;
-      color: #b45309;
-      margin-top: 2px;
-    }
-    .header-badge {
-      background: #fef3c7;
-      border: 1.5px solid #d97706;
-      color: #92400e;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-align: right;
-      line-height: 1.3;
-    }
-
-    /* Section Title */
-    .sec-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #92400e;
-      background: #fffbeb;
-      border-left: 4px solid #d97706;
-      padding: 4px 8px;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sec-title span.id-text {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #b45309;
-    }
-
-    /* Top Row: Plate + Eating Order */
-    .top-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .card {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 8px 10px;
-      background: #ffffff;
-    }
-    .plate-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .plate-legend {
-      flex: 1;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .legend-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      margin-top: 3px;
-      flex-shrink: 0;
-    }
-    .dot-veg { background: #16a34a; }
-    .dot-pro { background: #d97706; }
-    .dot-carb { background: #2563eb; }
-    .zh { font-weight: 800; color: #111827; font-size: 11.5px; }
-    .id { color: #4b5563; font-size: 10px; font-weight: 600; }
-
-    /* Eating order steps */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .step-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 5px 8px;
-    }
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #d97706;
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .oil-note {
-      margin-top: 6px;
-      background: #ecfdf5;
-      border: 1px solid #10b981;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 10.5px;
-      color: #065f46;
-    }
-
-    /* Prohibitions */
-    .ban-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .ban-item {
-      border: 1.5px solid #dc2626;
-      background: #fef2f2;
-      border-radius: 6px;
-      padding: 6px 5px;
-      text-align: center;
-    }
-    .ban-x {
-      color: #dc2626;
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-    .ban-zh {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #991b1b;
-    }
-    .ban-id {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #7f1d1d;
-      margin-top: 2px;
-      line-height: 1.2;
-    }
-
-    /* Emergency Box */
-    .emergency {
-      border: 2px solid #dc2626;
-      background: #fff5f5;
-      border-radius: 8px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
-    }
-    .emergency-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #fecaca;
-      padding-bottom: 3px;
-      margin-bottom: 5px;
-    }
-    .emergency-head .title {
-      color: #b91c1c;
-      font-size: 12.5px;
-      font-weight: 900;
-    }
-    .emergency-head .phone {
-      font-size: 11px;
-      font-weight: 800;
-      color: #111827;
-      background: #ffffff;
-      border: 1px dashed #dc2626;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-    .emergency-body {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 10px;
-      font-size: 10.5px;
-    }
-    .emergency-body strong { color: #991b1b; }
-
-    /* Ingredient Dictionary Table */
-    .ing-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.5px;
-    }
-    .ing-table th {
-      background: #fef3c7;
-      color: #78350f;
-      font-weight: 800;
-      padding: 4px 6px;
-      border: 1px solid #d97706;
-      text-align: left;
-    }
-    .ing-table td {
-      padding: 3.5px 6px;
-      border: 1px solid #d1d5db;
-      vertical-align: middle;
-    }
-    .ing-table tr:nth-child(even) td {
-      background: #f9fafb;
-    }
-    .cat-tag {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #f3f4f6;
-      color: #374151;
-    }
-
-    /* Page 2: 7-Day Menu Table */
-    .rules-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 7px;
-    }
-    .rule-pill {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 10px;
-    }
-    .rule-pill .r-zh { font-weight: 800; color: #92400e; font-size: 11px; }
-    .rule-pill .r-id { color: #78350f; font-weight: 600; font-size: 9.5px; margin-top: 1px; }
-
-    .menu-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    .menu-table th {
-      background: #92400e;
-      color: #ffffff;
-      padding: 7px 6px;
-      font-size: 13px;
-      font-weight: 800;
-      border: 1px solid #78350f;
-      text-align: center;
-    }
-    .menu-table th .th-id {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #fde68a;
-    }
-    .menu-table td {
-      border: 1px solid #cbd5e1;
-      padding: 8.5px 7px;
-      vertical-align: top;
-    }
-    .menu-table tr:nth-child(even) td {
-      background: #fafaf9;
-    }
-    .day-cell {
-      background: #fef3c7 !important;
-      text-align: center;
-      vertical-align: middle !important;
-      font-weight: 900;
-      color: #78350f;
-    }
-    .day-zh { font-size: 15.5px; display: block; }
-    .day-id { font-size: 11px; font-weight: 700; color: #b45309; display: block; margin-top: 2px; }
-
-    .m-zh {
-      font-size: 12.2px;
-      font-weight: 800;
-      color: #111827;
-      line-height: 1.38;
-      margin-bottom: 4px;
-    }
-    .m-id {
-      font-size: 10.2px;
-      font-weight: 600;
-      color: #4b5563;
-      line-height: 1.32;
-    }
-    .hl {
-      color: #b45309;
-      text-decoration: underline;
-      text-decoration-color: #f59e0b;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1.5px solid #e5e7eb;
-      padding-top: 4px;
-      margin-top: 6px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 9.5px;
-      color: #6b7280;
-      font-weight: 600;
-    }
-
-    /* Web / Mobile Screen View (hidden or reset when printing) */
-    .web-toolbar {
+    /* Top App Header */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: #1f2937;
-      color: #ffffff;
-      padding: 10px 16px;
+      z-index: 60;
+      background: linear-gradient(135deg, #92400E 0%, #B45309 60%, #D97706 100%);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      box-shadow: 0 2px 12px rgba(146, 64, 14, 0.22);
+    }
+    .app-header-inner {
+      max-width: 820px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
-    .web-toolbar-title {
-      font-size: 14px;
+    .brand-title {
+      font-size: 17px;
       font-weight: 800;
-      color: #fde68a;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
     }
-    .web-toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .brand-sub {
+      font-size: 12px;
+      color: #FDE68A;
+      font-weight: 600;
+      margin-top: 2px;
     }
-    .tb-btn {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sync-pill.online { background: rgba(16, 185, 129, 0.28); border-color: #6EE7B7; }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FDE68A;
+      display: inline-block;
+    }
+    .sync-pill.online .sync-dot { background: #34D399; }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-sub-id {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 440px) {
+      .form-row.stack-xs { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .field-label span.id {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="month"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      min-height: 46px;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+    textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+
+    /* Meal Type Big Selector */
+    .meal-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .meal-btn {
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .meal-btn .emoji { font-size: 20px; line-height: 1; }
+    .meal-btn .zh { font-size: 14px; font-weight: 800; color: var(--text); }
+    .meal-btn .id { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .meal-btn.active {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.18);
+    }
+    .meal-btn.active .zh { color: #92400E; }
+
+    /* Recommended Menu Banner */
+    .menu-hint-box {
+      background: var(--surface-soft);
+      border: 1.5px solid #FDE68A;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .menu-hint-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .menu-hint-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: #92400E;
+      background: #FEF3C7;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .btn-mini {
+      border: 1px solid var(--accent-bright);
+      background: #FFFFFF;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-mini:active { transform: scale(0.97); }
+    .menu-hint-zh { font-size: 14px; font-weight: 700; color: var(--text); }
+    .menu-hint-id { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+
+    /* Photo Upload Zone */
+    .photo-zone {
+      border: 2px dashed #D97706;
+      background: #FFFBEB;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .photo-btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .photo-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
       border: none;
-      transition: opacity 0.15s;
     }
-    .tb-btn:hover { opacity: 0.88; }
-    .tb-nav { background: #374151; color: #f9fafb; }
-    .tb-print { background: #d97706; color: #ffffff; }
-    .tb-pdf { background: #059669; color: #ffffff; }
-
-    @media screen {
-      body {
-        background: #f3f4f6;
-        padding-bottom: 32px;
-      }
-      .page {
-        background: #ffffff;
-        margin: 20px auto;
-        padding: 8mm;
-        width: 210mm;
-        min-height: 297mm;
-        height: auto;
-        overflow: visible;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-        border-radius: 6px;
-      }
+    .photo-upload-btn.primary { background: var(--accent-bright); color: #FFFFFF; }
+    .photo-upload-btn.secondary { background: #FFFFFF; color: var(--accent); border: 1.5px solid var(--accent-bright); }
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
     }
-
-    @media screen and (max-width: 820px) {
-      .page {
-        width: 100%;
-        min-height: auto;
-        margin: 12px 0;
-        padding: 14px 12px;
-        border-radius: 0;
-        box-shadow: none;
-      }
-      .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-      .header-badge { text-align: left; }
-      .top-grid,
-      .redline-grid,
-      .rules-bar {
-        grid-template-columns: 1fr !important;
-      }
-      .plate-wrap {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .menu-table {
-        table-layout: auto;
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .ing-table {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .footer {
-        flex-direction: column;
-        gap: 4px;
-      }
+    .photo-thumb-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #111827;
+      aspect-ratio: 4 / 3;
+    }
+    .photo-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-del-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(185, 28, 28, 0.92);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-size-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFFFFF;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
+    /* Compliance Checklist Cards */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .check-item.checked {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-zh { font-size: 14px; font-weight: 800; color: var(--text); }
+    .check-id { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+    /* Quick Dish Chips */
+    .chip-group-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 8px 0 5px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #FAF7F2;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip-btn:active { background: var(--accent-soft); border-color: var(--accent-bright); }
+
+    /* Intake Selector */
+    .intake-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .intake-opt {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 52px;
+    }
+    .intake-opt .zh { font-size: 13.5px; font-weight: 800; }
+    .intake-opt .id { font-size: 11px; color: var(--text-muted); }
+    .intake-opt.active {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .intake-opt.warn.active {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* Alert Banner */
+    .alert-danger {
+      background: var(--red-bg);
+      border: 2px solid #EF4444;
+      color: var(--red);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+    }
+    .alert-danger.show { display: block; }
+
+    /* Primary Submit Button */
+    .btn-primary-full {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary-full:active { transform: scale(0.99); }
+    .btn-secondary-full {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    /* Success Banner after submit */
+    .submit-success-box {
+      display: none;
+      background: var(--green-bg);
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .submit-success-box.show { display: block; }
+
+    /* History / Query Controls */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #EFE9DF;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .period-nav-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 42px;
+      white-space: nowrap;
+    }
+    .period-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      flex: 1;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin: 3px 0 2px; line-height: 1.1; }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.amber { color: var(--accent); }
+    .kpi-val.red { color: var(--red); }
+    .kpi-sub { font-size: 11.5px; color: var(--text-sub); }
+
+    /* Week Matrix */
+    .week-matrix {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .wm-day {
+      background: #FAF7F2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 3px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .wm-day.today { border-color: var(--accent-bright); background: var(--accent-soft); }
+    .wm-dow { font-size: 11px; font-weight: 800; color: var(--text-sub); }
+    .wm-num { font-size: 13px; font-weight: 900; color: var(--text); margin: 2px 0 5px; }
+    .wm-dots { display: flex; justify-content: center; gap: 3px; }
+    .wm-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D1D5DB;
+    }
+    .wm-dot.ok { background: #10B981; }
+    .wm-dot.warn { background: #F59E0B; }
+    .wm-dot.alert { background: #EF4444; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .filter-bar select, .filter-bar input {
+      flex: 1;
+      min-width: 120px;
+      min-height: 40px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+    .view-toggle button.active {
+      background: var(--accent-bright);
+      color: #FFFFFF;
+    }
+
+    /* Record Cards */
+    .record-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+    }
+    .record-card.has-warn { border-left-color: #F59E0B; }
+    .record-card.has-alert { border-left-color: #DC2626; background: #FFFDFD; }
+    .rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .rec-date-meal {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .rec-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-sync { background: var(--blue-bg); color: var(--blue); }
+    .badge-local { background: #F3F4F6; color: #4B5563; }
+
+    .rec-photos {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .rec-photo-img {
+      width: 112px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .rec-dishes {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+    .rec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+    .rec-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .rec-act-btn {
+      border: 1px solid var(--border);
+      background: #FAF7F2;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .rec-act-btn.del { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+    table.data-table th {
+      background: #FEF3C7;
+      color: #78350F;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid #FDE68A;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #F3EDE2;
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+    .empty-state .emoji { font-size: 38px; margin-bottom: 8px; }
+    .empty-state .zh { font-size: 15px; font-weight: 800; color: var(--text); }
+    .empty-state .id { font-size: 13px; margin: 4px 0 14px; }
+
+    /* Menu Tab */
+    .dow-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .dow-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+    .dow-btn .id { display: block; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .dow-btn.active {
+      background: var(--accent-bright);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .dow-btn.active .id { color: #FEF3C7; }
+
+    .menu-meal-card {
+      background: #FAF7F2;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+    .menu-meal-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .tag-b { background: #FEF3C7; color: #92400E; }
+    .tag-l { background: #ECFDF5; color: #065F46; }
+    .tag-d { background: #EFF6FF; color: #1E40AF; }
+
+    /* Emergency Card */
+    .emergency-card {
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFF5F5 100%);
+      border: 2px solid #DC2626;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .emergency-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #B91C1C;
+      margin-bottom: 4px;
+    }
+    .emergency-steps {
+      margin: 10px 0;
+      padding-left: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #7F1D1D;
+    }
+    .emergency-steps li { margin-bottom: 6px; }
+    .call-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: #DC2626;
+      color: #FFFFFF;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      margin-top: 10px;
+    }
+
+    /* Bottom Navigation Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.07);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-dock-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: var(--dock-h);
+    }
+    .dock-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      position: relative;
+    }
+    .dock-btn svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dock-btn .zh { font-size: 12px; font-weight: 800; line-height: 1.1; }
+    .dock-btn .id { font-size: 9.5px; font-weight: 600; line-height: 1; opacity: 0.85; }
+    .dock-btn.active { color: var(--accent); }
+    .dock-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      background: var(--accent-bright);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .lightbox-cap {
+      color: #F9FAFB;
+      font-size: 14px;
+      margin-top: 12px;
+      text-align: center;
+      max-width: 600px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--dock-h) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print fallback */
     @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff; padding: 0; }
-      .page {
-        margin: 0;
-        padding: 0;
-        width: 194mm;
-        height: 281mm;
-        overflow: hidden;
-        box-shadow: none;
-        border-radius: 0;
-      }
+      .bottom-dock, .app-header, .no-print { display: none !important; }
+      body { padding-bottom: 0; background: #FFFFFF; }
     }
   </style>
 </head>
 <body>
-  <div class="web-toolbar no-print">
-    <div class="web-toolbar-title">🍱 阿嬤糖尿病三餐中印雙語廚房菜單 / Menu Diabetes Nenek</div>
-    <div class="web-toolbar-actions">
-      <a class="tb-btn tb-nav" href="#page-rules">📋 守則與買菜 / Aturan</a>
-      <a class="tb-btn tb-nav" href="#page-menu">📅 7天菜單 / Menu 7 Hari</a>
-      <button class="tb-btn tb-print" onclick="window.print()">🖨️ 列印 A4 / Cetak</button>
-      <a class="tb-btn tb-pdf" href="./阿嬤糖尿病三餐中印雙語廚房菜單.pdf" download>📄 下載 PDF / Unduh PDF</a>
-    </div>
-  </div>
 
-  <!-- ==================== PAGE 1: RULES, PLATE, EMERGENCY & DICTIONARY ==================== -->
-  <div class="page" id="page-rules">
-    <div>
-      <div class="header">
-        <div class="header-title">
-          <h1>阿嬤糖尿病每日供餐守則（廚房冰箱版）</h1>
-          <div class="sub-id">Panduan Makan Diabetes untuk Nenek (Tempel di Kulkas)</div>
-        </div>
-        <div class="header-badge">
-          第 1 頁／共 2 頁<br/>Halaman 1 / 2
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div>
+        <div class="brand-title">🍱 阿嬤糖尿病三餐照護通</div>
+        <div class="brand-sub">Jurnal Makan &amp; Foto Harian Nenek</div>
+      </div>
+      <button type="button" class="sync-pill" id="headerSyncBadge" onclick="switchTab('settings')">
+        <span class="sync-dot"></span>
+        <span id="headerSyncText">本機儲存</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: CAREGIVER LOG FORM ==================== -->
+    <section class="tab-panel active" id="tab-log">
+
+      <div class="submit-success-box" id="submitSuccessBox">
+        <div style="font-size:15.5px; font-weight:900; color:#047857;">✅ 本餐紀錄已儲存！Laporan Berhasil Disimpan!</div>
+        <div id="submitSyncStatus" style="font-size:12.5px; color:#065F46; margin:4px 0 10px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-mini" style="background:#047857; color:#fff; border-color:#047857; padding:8px 12px;" onclick="copyLastLineSummary()">📋 複製 LINE 回報文字 / Salin ke LINE</button>
+          <button type="button" class="btn-mini" style="padding:8px 12px;" onclick="switchTab('history')">📊 查看查詢列表 / Lihat Riwayat</button>
         </div>
       </div>
 
-      <!-- Plate & Order -->
-      <div class="top-grid">
+      <form id="mealForm" onsubmit="handleSaveMeal(event)">
+        <input type="hidden" id="editingId" value="" />
+
+        <!-- Step 1: Date, Time & Meal Type -->
         <div class="card">
-          <div class="sec-title">
-            <span>一、每餐分格餐盤比例</span>
-            <span class="id-text">Porsi Piring Setiap Makan</span>
-          </div>
-          <div class="plate-wrap">
-            <!-- 211 Plate SVG -->
-            <svg width="108" height="108" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#374151" stroke-width="3"/>
-              <!-- Left half: Vegetables (1/2) -->
-              <path d="M 60 6 A 54 54 0 0 0 60 114 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-              <!-- Top-right quarter: Protein (1/4) -->
-              <path d="M 60 6 A 54 54 0 0 1 114 60 L 60 60 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <!-- Bottom-right quarter: Carbs (1/4) -->
-              <path d="M 114 60 A 54 54 0 0 1 60 114 L 60 60 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-              <!-- Labels -->
-              <text x="34" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">1/2</text>
-              <text x="34" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">蔬菜</text>
-              <text x="34" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">Sayur</text>
+          <div class="card-title">1️⃣ 日期與餐別</div>
+          <div class="card-sub-id">Tanggal, Jam &amp; Waktu Makan</div>
 
-              <text x="85" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">1/4</text>
-              <text x="85" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">蛋白質</text>
-              <text x="85" y="56" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Protein</text>
-
-              <text x="80" y="75" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1d4ed8">1/4</text>
-              <text x="80" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">澱粉</text>
-              <text x="80" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">Nasi/Ubi</text>
-            </svg>
-
-            <div class="plate-legend">
-              <div class="legend-item">
-                <span class="dot dot-veg"></span>
-                <div>
-                  <div class="zh">1/2 蔬菜（煮軟切小段）</div>
-                  <div class="id">½ Sayur empuk, potong kecil</div>
-                </div>
-              </div>
-              <div class="legend-item">
-                <span class="dot dot-pro"></span>
-                <div>
-                  <div class="zh">1/4 魚、蛋、豆腐、瘦肉</div>
-                  <div class="id">¼ Ikan, telur, tahu, daging tanpa lemak</div>
-                </div>
-              </div>
-              <div class="legend-item">
-                <span class="dot dot-carb"></span>
-                <div>
-                  <div class="zh">1/4 主食（飯半碗或地瓜半條）</div>
-                  <div class="id">¼ Nasi ½ mangkuk atau ½ ubi (wajib ada!)</div>
-                </div>
-              </div>
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="mealDate">日期 <span class="id">Tanggal</span></label>
+              <input type="date" id="mealDate" required onchange="updateMenuHint()" />
             </div>
+            <div>
+              <label class="field-label" for="mealTime">實際開飯時間 <span class="id">Jam Makan</span></label>
+              <input type="time" id="mealTime" required />
+            </div>
+          </div>
+
+          <div class="meal-selector" role="radiogroup" aria-label="餐別選擇">
+            <button type="button" class="meal-btn" data-meal="breakfast" onclick="selectMealType('breakfast')">
+              <span class="emoji">🌅</span>
+              <span class="zh">早餐</span>
+              <span class="id">Sarapan</span>
+            </button>
+            <button type="button" class="meal-btn" data-meal="lunch" onclick="selectMealType('lunch')">
+              <span class="emoji">☀️</span>
+              <span class="zh">午餐</span>
+              <span class="id">Makan Siang</span>
+            </button>
+            <button type="button" class="meal-btn" data-meal="dinner" onclick="selectMealType('dinner')">
+              <span class="emoji">🌙</span>
+              <span class="zh">晚餐</span>
+              <span class="id">Makan Malam</span>
+            </button>
+          </div>
+
+          <!-- Auto Today Menu Hint -->
+          <div class="menu-hint-box" id="menuHintBox">
+            <div class="menu-hint-head">
+              <span class="menu-hint-badge" id="menuHintTitle">今日建議菜單</span>
+              <button type="button" class="btn-mini" onclick="applySuggestedMenu()">⚡ 一鍵帶入菜色 / Isi Menu</button>
+            </div>
+            <div class="menu-hint-zh" id="menuHintZh"></div>
+            <div class="menu-hint-id" id="menuHintId"></div>
           </div>
         </div>
 
+        <!-- Step 2: Photo Upload -->
         <div class="card">
-          <div class="sec-title">
-            <span>二、進食順序與好油</span>
-            <span class="id-text">Urutan Makan &amp; Minyak</span>
-          </div>
-          <div class="steps">
-            <div class="step-box">
-              <div class="step-num">1</div>
-              <div>
-                <div class="zh">先吃青菜（穩定血糖）</div>
-                <div class="id">Makan sayur dulu</div>
-              </div>
-            </div>
-            <div class="step-box">
-              <div class="step-num">2</div>
-              <div>
-                <div class="zh">再吃魚、蛋、豆腐、肉（防肌少症）</div>
-                <div class="id">Lalu lauk protein (ikan, telur, tahu, daging)</div>
-              </div>
-            </div>
-            <div class="step-box">
-              <div class="step-num">3</div>
-              <div>
-                <div class="zh">最後吃飯、地瓜、南瓜（定時定量）</div>
-                <div class="id">Terakhir nasi / ubi / labu kuning</div>
-              </div>
-            </div>
-          </div>
-          <div class="oil-note">
-            <strong>★ 每餐青菜起鍋淋 1 茶匙好油（橄欖油/芝麻油）</strong><br/>
-            <em>Teteskan 1 sendok teh minyak zaitun / wijen ke sayuran.</em>
-          </div>
-        </div>
-      </div>
+          <div class="card-title">2️⃣ 上桌前餐點拍照上傳</div>
+          <div class="card-sub-id">Foto Makanan Sebelum Disajikan (Maks 2 Foto)</div>
 
-      <!-- 5 Prohibitions -->
-      <div class="sec-title">
-        <span>三、絕對禁止（5 大紅線）</span>
-        <span class="id-text">5 Larangan Keras (Dilarang!)</span>
-      </div>
-      <div class="ban-grid">
-        <div class="ban-item">
-          <div class="ban-x">✕</div>
-          <div class="ban-zh">不可加糖</div>
-          <div class="ban-id">Jangan pakai gula</div>
+          <div class="photo-zone">
+            <div style="font-size:14px; font-weight:800; color:#92400E;">📷 拍下完整 211 餐盤（讓家屬確認菜色與份量）</div>
+            <div style="font-size:12px; color:#78350F; margin-top:2px;">Foto seluruh piring makanan sebelum diberikan kepada Nenek</div>
+            <div class="photo-btn-group">
+              <label class="photo-upload-btn primary">
+                📸 直接拍照 / Ambil Foto
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoFiles(this.files)" />
+              </label>
+              <label class="photo-upload-btn secondary">
+                🖼️ 相簿選圖 / Galeri
+                <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+              </label>
+            </div>
+            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+          </div>
         </div>
-        <div class="ban-item">
-          <div class="ban-x">✕</div>
-          <div class="ban-zh">不用甜醬油</div>
-          <div class="ban-id">Jangan pakai kecap manis</div>
-        </div>
-        <div class="ban-item">
-          <div class="ban-x">✕</div>
-          <div class="ban-zh">不可勾芡</div>
-          <div class="ban-id">Jangan pakai maizena / kuah kental</div>
-        </div>
-        <div class="ban-item">
-          <div class="ban-x">✕</div>
-          <div class="ban-zh">不煎不油炸</div>
-          <div class="ban-id">Jangan digoreng (kukus / rebus saja)</div>
-        </div>
-        <div class="ban-item">
-          <div class="ban-x">✕</div>
-          <div class="ban-zh">水果不打汁</div>
-          <div class="ban-id">Buah jangan dijus (maks ½ jambu)</div>
-        </div>
-      </div>
 
-      <!-- Hypoglycemia Emergency -->
-      <div class="emergency">
-        <div class="emergency-head">
-          <div class="title">⚠️ 緊急處理：低血糖徵兆 / DARURAT: Gula Darah Terlalu Rendah</div>
-          <div class="phone">家屬電話 / Telp Keluarga：________________________</div>
+        <!-- Step 3: 211 & Redline Checklist -->
+        <div class="card">
+          <div class="card-title">3️⃣ 控糖鐵則與 211 餐盤檢核</div>
+          <div class="card-sub-id">Ceklis Aturan Wajib Diabetes (Sentuh untuk Centang)</div>
+
+          <div class="check-list">
+            <label class="check-item" id="lbl-check211">
+              <input type="checkbox" id="check211" onchange="syncCheckStyle(this)" />
+              <div>
+                <div class="check-zh">🍽️ 符合 211 餐盤比例（1/2 菜 + 1/4 蛋白 + 1/4 主食）</div>
+                <div class="check-id">Porsi piring 211: ½ sayur + ¼ protein + ¼ nasi/ubi</div>
+              </div>
+            </label>
+            <label class="check-item" id="lbl-checkOrder">
+              <input type="checkbox" id="checkOrder" onchange="syncCheckStyle(this)" />
+              <div>
+                <div class="check-zh">🥗 進食順序正確：先菜 → 再魚肉蛋豆腐 → 最後飯/地瓜</div>
+                <div class="check-id">Urutan makan: 1. Sayur dulu → 2. Protein → 3. Nasi/Ubi terakhir</div>
+              </div>
+            </label>
+            <label class="check-item" id="lbl-checkOil">
+              <input type="checkbox" id="checkOil" onchange="syncCheckStyle(this)" />
+              <div>
+                <div class="check-zh">🫒 蔬菜起鍋已淋 1 茶匙好油（橄欖油 / 苦茶油 / 芝麻油）</div>
+                <div class="check-id">Sayuran sudah ditetes 1 sendok teh minyak zaitun / wijen</div>
+              </div>
+            </label>
+            <label class="check-item" id="lbl-checkRedline">
+              <input type="checkbox" id="checkRedline" onchange="syncCheckStyle(this)" />
+              <div>
+                <div class="check-zh">🚫 遵守 5 大紅線（無糖、無甜醬油、無勾芡、不油炸、不打果汁）</div>
+                <div class="check-id">Tanpa gula, tanpa kecap manis, tanpa maizena, tidak digoreng, bukan jus</div>
+              </div>
+            </label>
+            <label class="check-item" id="lbl-checkStaple">
+              <input type="checkbox" id="checkStaple" onchange="syncCheckStyle(this)" />
+              <div>
+                <div class="check-zh">🍠 主食正確無漏無重複（半碗飯或半條地瓜；南瓜泥已取代飯）</div>
+                <div class="check-id">Karbohidrat pas (½ mangkok nasi / ½ ubi; jika labu kuning TIDAK tambah nasi)</div>
+              </div>
+            </label>
+          </div>
         </div>
-        <div class="emergency-body">
+
+        <!-- Step 4: Dishes Quick Select & Text -->
+        <div class="card">
+          <div class="card-title">4️⃣ 本餐實際菜色紀錄</div>
+          <div class="card-sub-id">Menu yang Disajikan (Bisa klik tombol bahan di bawah)</div>
+
+          <div class="chip-group-label">主食 Karbohidrat</div>
+          <div class="chips-wrap" id="chips-carb"></div>
+
+          <div class="chip-group-label">蛋白質 Protein</div>
+          <div class="chips-wrap" id="chips-protein"></div>
+
+          <div class="chip-group-label">蔬菜與水果飲品 Sayur &amp; Minuman</div>
+          <div class="chips-wrap" id="chips-veg"></div>
+
+          <label class="field-label" for="dishesInput" style="margin-top:8px;">菜色內容 <span class="id">Daftar Makanan (Otomatis terisi atau ketik manual)</span></label>
+          <textarea id="dishesInput" placeholder="例如：糙米飯半碗、蒸魚、燙花椰菜淋橄欖油、嫩豆腐、海帶番茄湯 / Contoh: Nasi merah ½, ikan kukus, brokoli..."></textarea>
+        </div>
+
+        <!-- Step 5: Medication, Intake & Health -->
+        <div class="card">
+          <div class="card-title">5️⃣ 用藥時間、進食量與血糖安全</div>
+          <div class="card-sub-id">Jam Obat, Porsi Makan Nenek &amp; Cek Hipoglikemia</div>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="preMedTime">飯前藥 / 胰島素時間 <span class="id">Obat Sebelum Makan / Insulin</span></label>
+              <input type="time" id="preMedTime" />
+            </div>
+            <div>
+              <label class="field-label" for="postMedTime">飯後藥時間 <span class="id">Obat Sesudah Makan</span></label>
+              <input type="time" id="postMedTime" />
+            </div>
+          </div>
+
+          <label class="field-label">阿嬤進食量 <span class="id">Seberapa Banyak Nenek Makan?</span></label>
+          <div class="intake-grid" id="intakeGrid">
+            <button type="button" class="intake-opt active" data-intake="100%" onclick="selectIntake('100%')">
+              <div class="zh">😋 吃光 (100%)</div>
+              <div class="id">Habis Semua</div>
+            </button>
+            <button type="button" class="intake-opt" data-intake="75%" onclick="selectIntake('75%')">
+              <div class="zh">🙂 七八分 (75%)</div>
+              <div class="id">Hampir Habis</div>
+            </button>
+            <button type="button" class="intake-opt warn" data-intake="50%" onclick="selectIntake('50%')">
+              <div class="zh">😐 吃一半 (50%)</div>
+              <div class="id">Setengah Porsi</div>
+            </button>
+            <button type="button" class="intake-opt warn" data-intake="<30%" onclick="selectIntake('<30%')">
+              <div class="zh">😟 胃口差 (&lt;30%)</div>
+              <div class="id">Makan Sedikit</div>
+            </button>
+          </div>
+
+          <div class="form-row stack-xs">
+            <div>
+              <label class="field-label" for="bloodSugar">血糖值 mg/dL（選填）<span class="id">Gula Darah (Opsional)</span></label>
+              <input type="number" id="bloodSugar" min="20" max="600" placeholder="例如 118" oninput="checkBloodSugarAlert()" />
+            </div>
+            <div>
+              <label class="field-label" for="hypoSymptoms">低血糖或身體異常 <span class="id">Gejala Hipoglikemia / Keluhan</span></label>
+              <select id="hypoSymptoms" onchange="checkBloodSugarAlert()">
+                <option value="無異常">✅ 無異常 / Aman (Normal)</option>
+                <option value="冒冷汗/手抖">🚨 冒冷汗 / 手抖 (Keringat dingin / Gemetar)</option>
+                <option value="頭暈/無力">🚨 頭暈 / 無力 (Pusing / Lemas)</option>
+                <option value="講話不清/嗜睡">🚨 講話不清 / 嗜睡 (Bicara tidak jelas / Mengantuk)</option>
+                <option value="脹氣/吞嚥較慢">⚠️ 脹氣 / 吞嚥較慢 (Kembung / Sulit menelan)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="alert-danger" id="hypoAlertBanner">
+            🚨 警戒：偵測到低血糖數值（&lt;70）或低血糖症狀！<br />
+            BAHAYA HIPOGLIKEMIA! Segera berikan 3 permen atau ½ gelas air gula hangat jika Nenek sadar, dan segera telepon keluarga!
+          </div>
+
+          <label class="field-label" for="mealNotes">備註（選填）<span class="id">Catatan Tambahan (Opsional)</span></label>
+          <textarea id="mealNotes" style="min-height:62px;" placeholder="例如：今天魚肉很軟阿嬤吃很開心、鹹蛋只給1/4顆..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-direction:column;">
+          <button type="submit" class="btn-primary-full" id="submitBtn">
+            <span>✅ 送出本餐紀錄 / Kirim Laporan Makan</span>
+          </button>
+          <button type="button" class="btn-secondary-full" id="cancelEditBtn" style="display:none;" onclick="cancelEditMode()">
+            ↩️ 取消編輯 / Batal Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== TAB 2: FAMILY QUERY (DAY / WEEK / MONTH) ==================== -->
+    <section class="tab-panel" id="tab-history">
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
           <div>
-            <strong>症狀 / Gejala：</strong>阿嬤突然<strong>冒冷汗、手抖、頭暈、無力、講話不清</strong>。<br/>
-            <em>Nenek tiba-tiba keringat dingin, gemetar, pusing, lemas, bicara tidak jelas.</em>
+            <div class="card-title">📊 家屬照護紀錄查詢</div>
+            <div class="card-sub-id" style="margin-bottom:0;">Laporan Harian, Mingguan &amp; Bulanan</div>
           </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-mini" onclick="pullFromCloud(true)">🔄 同步雲端</button>
+            <button type="button" class="btn-mini" onclick="exportCurrentCsv()">📥 匯出 CSV</button>
+          </div>
+        </div>
+
+        <!-- Day / Week / Month Switcher -->
+        <div class="segmented" role="tablist">
+          <button type="button" class="seg-btn active" data-period="day" onclick="setPeriodMode('day')">📅 日查詢<br><span style="font-size:10.5px;font-weight:600;">Hari</span></button>
+          <button type="button" class="seg-btn" data-period="week" onclick="setPeriodMode('week')">📆 週查詢<br><span style="font-size:10.5px;font-weight:600;">Minggu</span></button>
+          <button type="button" class="seg-btn" data-period="month" onclick="setPeriodMode('month')">🗓️ 月查詢<br><span style="font-size:10.5px;font-weight:600;">Bulan</span></button>
+        </div>
+
+        <!-- Period Navigator -->
+        <div class="period-nav">
+          <button type="button" class="period-nav-btn" onclick="shiftPeriod(-1)">◀ 上一期</button>
+          <div class="period-label" id="periodLabel">--</div>
+          <button type="button" class="period-nav-btn" onclick="shiftPeriod(1)">下一期 ▶</button>
+        </div>
+
+        <div class="form-row" style="margin-bottom:0;">
           <div>
-            <strong>處理 / Tindakan：</strong>① 立刻量血糖 ② 若清醒，馬上給 <strong>3 顆糖果或半杯溫糖水</strong> ③ <strong>立刻打電話給家屬</strong>。<br/>
-            <em>1. Cek gula darah. 2. Jika sadar, beri 3 permen / ½ gelas air gula. 3. Segera telepon keluarga!</em>
+            <input type="date" id="historyDatePicker" onchange="onHistoryDatePick(this.value)" />
+            <input type="month" id="historyMonthPicker" style="display:none;" onchange="onHistoryMonthPick(this.value)" />
+          </div>
+          <button type="button" class="btn-secondary-full" style="min-height:46px;" onclick="jumpToToday()">📍 回到今天 / Hari Ini</button>
+        </div>
+
+        <!-- Week 7-day Visual Matrix (only visible in Week mode) -->
+        <div id="weekMatrixWrap" style="display:none; margin-top:12px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span>本週早／午／晚回報矩陣（點日期可看該日）</span>
+            <span>🟢 達標 🟡 未全勾 🔴 異常 ⚪ 未報</span>
+          </div>
+          <div class="week-matrix" id="weekMatrix"></div>
+        </div>
+
+        <!-- Day 3-meal status bar (only visible in Day mode) -->
+        <div id="dayStatusWrap" style="margin-top:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;"></div>
+      </div>
+
+      <!-- 4 Real-Time KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">回報餐數 / Total</div>
+          <div class="kpi-val amber" id="kpiCount">0</div>
+          <div class="kpi-sub" id="kpiPhotoRate">拍照率 0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">控糖合規率 / 211</div>
+          <div class="kpi-val green" id="kpiComply">--%</div>
+          <div class="kpi-sub" id="kpiComplySub">5項全達標</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">進食良好率 / Makan</div>
+          <div class="kpi-val" id="kpiIntake">--%</div>
+          <div class="kpi-sub">吃 75%～100%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">警示／異常 / Alert</div>
+          <div class="kpi-val red" id="kpiAlerts">0</div>
+          <div class="kpi-sub" id="kpiMedCount">含低血糖/胃口差</div>
+        </div>
+      </div>
+
+      <!-- Filter & View Mode -->
+      <div class="filter-bar">
+        <select id="filterMeal" onchange="renderHistory()">
+          <option value="all">全部餐別 / Semua</option>
+          <option value="breakfast">🌅 早餐 Sarapan</option>
+          <option value="lunch">☀️ 午餐 Siang</option>
+          <option value="dinner">🌙 晚餐 Malam</option>
+        </select>
+        <select id="filterFlag" onchange="renderHistory()">
+          <option value="all">全部狀態 / Semua</option>
+          <option value="issues">⚠️ 僅看異常或未全達標</option>
+          <option value="photos">📷 僅看有附照片</option>
+        </select>
+        <input type="text" id="filterSearch" placeholder="🔍 搜尋菜色/備註..." oninput="renderHistory()" />
+        <div class="view-toggle">
+          <button type="button" id="btnViewCard" class="active" onclick="setHistoryView('card')">🖼️ 卡片</button>
+          <button type="button" id="btnViewTable" onclick="setHistoryView('table')">📋 列表</button>
+        </div>
+      </div>
+
+      <!-- Records Output -->
+      <div id="historyListContainer"></div>
+
+    </section>
+
+    <!-- ==================== TAB 3: 7-DAY BILINGUAL MENU & INGREDIENTS ==================== -->
+    <section class="tab-panel" id="tab-menu">
+
+      <div class="card">
+        <div class="card-title">🍱 7 天四週循環雙語菜單</div>
+        <div class="card-sub-id">Menu 7 Hari Diabetes Nenek (Otomatis pilih hari ini)</div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <a class="btn-mini" style="text-decoration:none; padding:8px 12px; background:#B45309; color:#fff;" href="./menu-print.html" target="_blank">🖨️ 開啟 A4 廚房海報列印版</a>
+          <a class="btn-mini" style="text-decoration:none; padding:8px 12px; background:#047857; color:#fff; border-color:#047857;" href="./阿嬤糖尿病三餐中印雙語廚房菜單.pdf" download>📄 下載雙頁 PDF</a>
+        </div>
+
+        <div class="dow-tabs" id="dowTabs"></div>
+        <div id="dowMenuDetail"></div>
+
+        <div style="background:#FEF9EF; border:1px solid #FDE68A; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#78350F; margin-top:8px;">
+          <strong>🔄 彈性替換規則 / Penggantian:</strong><br>
+          • 湯品僅用蒜頭＋少許屏東薄鹽醬油提味（嚴禁勾芡、嚴禁甜醬油 Kecap Manis）。<br>
+          • 花椰菜可輪替絲瓜／冬瓜／大黃瓜／菠菜／地瓜葉防脹氣；蒸肉片可改去皮雞腿肉或蒸魚。<br>
+          • 鹹蛋每週最多 2～3 次、每次限 <strong>1/4 顆</strong>；芭樂每次半顆去籽切薄片。
+        </div>
+      </div>
+
+      <!-- 211 Plate Visual Card -->
+      <div class="card">
+        <div class="card-title">🍽️ 211 餐盤與 3 條鐵則</div>
+        <div class="card-sub-id">Piring 211 &amp; 3 Aturan Wajib Dapur</div>
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+          <svg width="118" height="118" viewBox="0 0 120 120" aria-label="211餐盤圖示" style="flex-shrink:0;">
+            <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#D97706" stroke-width="3" />
+            <path d="M60 8 A52 52 0 0 0 60 112 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+            <path d="M60 8 A52 52 0 0 1 112 60 L60 60 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="2" />
+            <path d="M60 60 L112 60 A52 52 0 0 1 60 112 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+            <text x="34" y="55" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">½ 蔬菜</text>
+            <text x="34" y="69" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">Sayur</text>
+            <text x="85" y="38" font-size="10" font-weight="800" fill="#9A3412" text-anchor="middle">¼ 蛋白</text>
+            <text x="85" y="50" font-size="8.5" font-weight="700" fill="#9A3412" text-anchor="middle">Protein</text>
+            <text x="85" y="80" font-size="10" font-weight="800" fill="#92400E" text-anchor="middle">¼ 主食</text>
+            <text x="85" y="92" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">Nasi/Ubi</text>
+          </svg>
+          <div style="flex:1; min-width:200px; font-size:13.5px; line-height:1.55;">
+            <div><strong>1. 不煎不炒不油炸不勾芡不加糖</strong><br><span style="color:var(--text-muted);font-size:12px;">Jangan digoreng, jangan dikentalkan, tanpa gula &amp; kecap manis.</span></div>
+            <div style="margin-top:6px;"><strong>2. 每餐蔬菜起鍋淋 1 茶匙好油</strong><br><span style="color:var(--text-muted);font-size:12px;">Teteskan 1 sdt minyak zaitun / wijen ke sayuran setiap makan.</span></div>
+            <div style="margin-top:6px;"><strong>3. 每餐上桌前拍照上傳回報</strong><br><span style="color:var(--text-muted);font-size:12px;">Foto makanan sebelum disajikan dan upload di aplikasi ini.</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Ingredient Dictionary -->
-      <div class="sec-title">
-        <span>四、菜單食材中印對照表（買菜／備料用）</span>
-        <span class="id-text">Daftar Bahan Makanan (Belanja &amp; Masak)</span>
+      <!-- 11-Row Bilingual Ingredient Dictionary -->
+      <div class="card">
+        <div class="card-title">🛒 11 類中印雙語食材買菜對照表</div>
+        <div class="card-sub-id">Kamus Bahan Makanan (Mandarin - Indonesia)</div>
+        <input type="text" id="ingSearch" placeholder="🔍 搜尋食材中文或印尼文（如：豆包、tahu、油）..." oninput="renderIngredients()" style="margin-bottom:10px;" />
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:480px;">
+            <thead>
+              <tr>
+                <th>類別</th>
+                <th>中文食材</th>
+                <th>Bahasa Indonesia</th>
+                <th>烹調提醒</th>
+              </tr>
+            </thead>
+            <tbody id="ingTableBody"></tbody>
+          </table>
+        </div>
       </div>
-      <table class="ing-table">
-        <thead>
-          <tr>
-            <th style="width: 11%;">類別</th>
-            <th style="width: 26%;">中文名稱</th>
-            <th style="width: 34%;">印尼文 Bahasa Indonesia</th>
-            <th style="width: 29%;">備料提醒 Catatan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="cat-tag">主食</span></td>
-            <td><strong>地瓜 / 糙米 / 藜麥 / 小米</strong></td>
-            <td>Ubi jalar / Beras merah / Quinoa / Millet</td>
-            <td>先泡軟煮爛 (Rendam dulu, masak empuk)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">主食</span></td>
-            <td><strong>南瓜泥</strong>（屬澱粉主食）</td>
-            <td>Labu kuning kukus (halus)</td>
-            <td>有南瓜就不配飯/地瓜 (Pengganti nasi!)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蛋白</span></td>
-            <td><strong>蒸蛋 / 茶碗蒸</strong></td>
-            <td>Telur kukus</td>
-            <td>口感滑嫩好吞嚥 (Masak lembut)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蛋白</span></td>
-            <td><strong>蛋豆腐 / 嫩豆腐 / 豆干</strong></td>
-            <td>Tahu telur / Tahu sutra / Tahu kering padat</td>
-            <td>切小塊方便夾取 (Potong kecil)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蛋白</span></td>
-            <td><strong>未炸豆包</strong>（生豆包）</td>
-            <td>Kulit tahu segar (<strong>TIDAK digoreng</strong>)</td>
-            <td>勿買油炸豆皮 (Bukan kulit tahu goreng)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蛋白</span></td>
-            <td><strong>蒸魚 / 蒸肉片（雞或豬）</strong></td>
-            <td>Ikan kukus / Daging kukus (ayam / babi tanpa lemak)</td>
-            <td>去骨去皮切薄片 (Tanpa tulang &amp; kulit)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蛋白</span></td>
-            <td><strong>鹹蛋 / 皮蛋</strong></td>
-            <td>Telur asin / Telur pitan</td>
-            <td>鹹蛋每次限 <strong>1/4 顆</strong> (Maks ¼ butir!)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蔬菜</span></td>
-            <td><strong>花椰菜 / 高麗菜 / 菠菜 / 地瓜葉</strong></td>
-            <td>Brokoli / Kol / Bayam / Daun ubi</td>
-            <td>可輪替絲瓜/冬瓜防脹氣 (Ganti sayur empuk)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">蔬菜</span></td>
-            <td><strong>番茄 / 蘆筍 / 豆芽 / 胡蘿蔔 / 蘑菇 / 海帶</strong></td>
-            <td>Tomat / Asparagus / Tauge / Wortel / Jamur / Rumput laut</td>
-            <td>煮軟後淋 1 茶匙好油 (Tetes 1 sdt minyak)</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">果飲</span></td>
-            <td><strong>芭樂 / 無糖豆漿</strong></td>
-            <td>Jambu biji / Susu kedelai <strong>TANPA GULA</strong></td>
-            <td>芭樂去籽切薄片，一天最多 1～2 次</td>
-          </tr>
-          <tr>
-            <td><span class="cat-tag">調味</span></td>
-            <td><strong>蒜頭 / 屏東薄鹽醬油 / 橄欖油</strong></td>
-            <td>Bawang putih / Kecap asin (sedikit) / Minyak zaitun</td>
-            <td><strong>絕不可用甜醬油</strong> (Bukan kecap manis!)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    </section>
 
-    <div class="footer">
-      <span>★ 每餐上桌前請拍照傳 LINE 回報家屬（Foto makanan sebelum disajikan &amp; kirim ke LINE）</span>
-      <span>80 歲高齡糖尿病穩糖照護版</span>
+    <!-- ==================== TAB 4: EMERGENCY & CLOUD SYNC SETTINGS ==================== -->
+    <section class="tab-panel" id="tab-settings">
+
+      <!-- Hypoglycemia Emergency Card -->
+      <div class="emergency-card">
+        <div class="emergency-title">🚨 低血糖緊急急救步驟 / DARURAT HIPOGLIKEMIA</div>
+        <div style="font-size:13.5px; font-weight:700; color:#991B1B;">
+          症狀 Gejala：冒冷汗 (Keringat dingin)、手抖 (Gemetar)、頭暈 (Pusing)、無力 (Lemas)、講話不清 (Bicara tidak jelas)
+        </div>
+        <ol class="emergency-steps">
+          <li>立刻幫阿嬤量血糖（若 &lt; 70 mg/dL 即為低血糖）<br><span style="font-weight:600; font-size:12.5px;">Segera cek gula darah (&lt; 70 mg/dL = bahaya).</span></li>
+          <li>若阿嬤清醒：立刻給 <strong>3 顆糖果</strong> 或 <strong>半杯溫糖水</strong><br><span style="font-weight:600; font-size:12.5px;">Jika sadar: segera beri 3 permen atau ½ gelas air gula hangat.</span></li>
+          <li>立刻打電話通知家屬！（若意識不清切勿硬灌水，立刻叫 119）<br><span style="font-weight:600; font-size:12.5px;">Segera telepon keluarga! Jika pingsan, jangan paksa minum, telepon 119.</span></li>
+        </ol>
+
+        <div id="emergencyCallWrap"></div>
+
+        <div class="form-row" style="margin-top:12px; margin-bottom:0;">
+          <div>
+            <label class="field-label" for="familyNameInput" style="color:#7F1D1D;">家屬稱呼 <span class="id">Nama Keluarga</span></label>
+            <input type="text" id="familyNameInput" placeholder="例如：廖先生 (Howard)" />
+          </div>
+          <div>
+            <label class="field-label" for="familyPhoneInput" style="color:#7F1D1D;">緊急聯絡電話 <span class="id">No. Telepon</span></label>
+            <input type="tel" id="familyPhoneInput" placeholder="例如：0912-345-678" />
+          </div>
+        </div>
+        <button type="button" class="btn-secondary-full" style="margin-top:8px; border-color:#FCA5A5; color:#B91C1C;" onclick="saveEmergencyContact()">💾 儲存緊急聯絡電話</button>
+      </div>
+
+      <!-- Cloud Sync Settings (Google Sheets + Drive) -->
+      <div class="card">
+        <div class="card-title">☁️ 跨手機雲端即時同步設定</div>
+        <div class="card-sub-id">Sinkronisasi Cloud (HP Perawat ⇄ HP Keluarga via Google Sheets &amp; Drive)</div>
+
+        <div style="font-size:13px; color:var(--text-sub); background:#FAF7F2; border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+          目前預設使用手機本機 <strong>IndexedDB</strong> 儲存（免設定即可拍照與查詢）。<br>
+          若要讓「<strong>印尼看護手機拍照上傳 → 您在自己手機立刻查日／週／月列表</strong>」，請貼上 Google Apps Script Web App 網址，並點「複製看護專屬網址」傳到 LINE 給看護開啟一次即自動完成綁定！
+        </div>
+
+        <label class="field-label" for="cloudApiUrl">Google Apps Script Web App 網址 <span class="id">URL Endpoint (https://script.google.com/macros/s/.../exec)</span></label>
+        <input type="url" id="cloudApiUrl" placeholder="https://script.google.com/macros/s/xxxxx/exec" style="margin-bottom:10px;" />
+
+        <label class="field-label" for="cloudApiToken">自訂安全存取碼（選填，需與後端 ACCESS_TOKEN 一致）<span class="id">Access Token (Opsional)</span></label>
+        <input type="text" id="cloudApiToken" placeholder="留空表示不啟用密碼驗證" style="margin-bottom:12px;" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <button type="button" class="btn-primary-full" style="min-height:46px; font-size:14px;" onclick="saveCloudConfig()">💾 儲存並測試連線</button>
+          <button type="button" class="btn-secondary-full" onclick="syncAllNow()">🔄 立即雙向同步</button>
+        </div>
+
+        <button type="button" class="btn-secondary-full" style="background:#EFF6FF; border-color:#93C5FD; color:#1D4ED8; margin-bottom:10px;" onclick="copyCaregiverMagicLink()">
+          🔗 複製「看護專屬自動綁定網址」（傳到 LINE 打開即連線）
+        </button>
+
+        <div id="cloudStatusMsg" style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;"></div>
+
+        <details style="background:#FAF7F2; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:12.5px;">
+          <summary style="font-weight:800; cursor:pointer; color:var(--accent);">📖 2 分鐘免費啟用 Google Sheets + Drive 雲端後端教學</summary>
+          <ol style="margin:8px 0 8px 18px; line-height:1.6; color:var(--text-sub);">
+            <li>在您的 Google 雲端硬碟建立一份新的 Google 試算表（例如命名「阿嬤三餐紀錄」）。</li>
+            <li>點上方選單「擴充功能」→「Apps Script」。</li>
+            <li>下載並完整貼上 <a href="./tools/google_apps_script.gs" target="_blank" style="color:var(--blue); font-weight:700;">tools/google_apps_script.gs</a> 的程式碼，按儲存。</li>
+            <li>點右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」→ 執行身分選「我」、誰可以存取選「所有人」→ 部署並複製網址貼回上方即可！</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- Local Data Backup & Restore -->
+      <div class="card">
+        <div class="card-title">💾 本機資料備份與還原</div>
+        <div class="card-sub-id">Backup &amp; Restore Data JSON (Termasuk Foto)</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn-secondary-full" onclick="exportAllJson()">📤 匯出完整 JSON 備份</button>
+          <label class="btn-secondary-full" style="cursor:pointer;">
+            📥 匯入 JSON 還原
+            <input type="file" accept="application/json,.json" style="display:none;" onchange="importAllJson(this.files[0])" />
+          </label>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Fixed Mobile Bottom Dock -->
+  <nav class="bottom-dock" aria-label="主導覽列">
+    <div class="bottom-dock-inner">
+      <button type="button" class="dock-btn active" data-tab="log" onclick="switchTab('log')">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span class="zh">填寫回報</span>
+        <span class="id">Lapor</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="history" onclick="switchTab('history')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="zh">查詢列表</span>
+        <span class="id">Riwayat</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="menu" onclick="switchTab('menu')">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="zh">今日菜單</span>
+        <span class="id">Menu</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span class="zh">急救設定</span>
+        <span class="id">Darurat</span>
+      </button>
     </div>
+  </nav>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="關閉">×</button>
+    <img id="lightboxImg" src="" alt="餐點實拍放大圖" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
   </div>
 
-  <!-- ==================== PAGE 2: 7-DAY BILINGUAL MENU ==================== -->
-  <div class="page" id="page-menu">
-    <div>
-      <div class="header">
-        <div class="header-title">
-          <h1>阿嬤每週 7 天循環菜單（四週輪替）</h1>
-          <div class="sub-id">Menu 7 Hari Berulang untuk Nenek (Siklus 4 Minggu)</div>
-        </div>
-        <div class="header-badge">
-          第 2 頁／共 2 頁<br/>Halaman 2 / 2
-        </div>
-      </div>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-      <div class="rules-strip">
-        <div class="rule-pill">
-          <div class="r-zh">① 全程蒸／水煮（不煎不炒不炸）</div>
-          <div class="r-id">Hanya dikukus / direbus (JANGAN digoreng)</div>
-        </div>
-        <div class="rule-pill">
-          <div class="r-zh">② 每餐蔬菜淋 1 茶匙橄欖油／芝麻油</div>
-          <div class="r-id">Teteskan 1 sdt minyak zaitun/wijen di sayur</div>
-        </div>
-        <div class="rule-pill">
-          <div class="r-zh">③ 準時開飯＋餐前拍照傳 LINE</div>
-          <div class="r-id">Makan tepat waktu + Foto kirim ke LINE</div>
-        </div>
-      </div>
+  <script>
+    /* ======================== STATIC DOMAIN DATA (VERIFIED MENU & INGREDIENTS) ======================== */
+    const WEEKLY_MENU = [
+      {
+        dow: 1, zh: '週一', id: 'Senin',
+        breakfast: { zh: '地瓜半條 + 蒸蛋 + 花椰菜 + 豆干 + 無糖豆漿', id: 'Ubi jalar ½ + Telur kukus + Brokoli + Tahu padat + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '糙米飯半碗 + 蒸魚 + 燙青菜 + 皮蛋豆腐 + 海帶番茄湯', id: 'Nasi merah ½ mangkok + Ikan kukus + Sayur rebus + Tahu telur pitan + Sup rumput laut tomat' },
+        dinner:    { zh: '地瓜半條（補主食）+ 蛋豆腐 + 花椰菜 + 未炸豆包 + 芭樂半顆 + 高麗菜蘑菇湯', id: 'Ubi jalar ½ + Tahu telur + Brokoli + Kulit tahu segar + Jambu biji ½ + Sup kol jamur' }
+      },
+      {
+        dow: 2, zh: '週二', id: 'Selasa',
+        breakfast: { zh: '小米粥/飯半碗 + 豆干 + 花椰菜 + 番茄 + 芭樂半顆 + 無糖豆漿', id: 'Bubur/nasi millet ½ + Tahu padat + Brokoli + Tomat + Jambu biji ½ + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '藜麥飯半碗 + 蛋豆腐 + 燙青菜 + 未炸豆包 + 菠菜蛋花湯', id: 'Nasi quinoa ½ + Tahu telur + Sayur rebus + Kulit tahu segar + Sup bayam telur' },
+        dinner:    { zh: '南瓜泥半碗（取代地瓜）+ 蒸肉片 + 燙青菜 + 番茄豆腐蔬菜湯', id: 'Labu kuning kukus halus ½ (pengganti nasi/ubi) + Daging kukus + Sayur rebus + Sup tomat tahu' }
+      },
+      {
+        dow: 3, zh: '週三', id: 'Rabu',
+        breakfast: { zh: '藜麥半碗 + 茶碗蒸 + 花椰菜 + 芭樂半顆 + 無糖豆漿', id: 'Quinoa ½ + Telur kukus halus + Brokoli + Jambu biji ½ + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '糙米飯半碗 + 嫩豆腐 + 鹹蛋 1/4 顆 + 蒸青菜胡蘿蔔 + 海帶湯', id: 'Nasi merah ½ + Tahu sutra + Telur asin ¼ butir + Sayur wortel kukus + Sup rumput laut' },
+        dinner:    { zh: '糙米/白飯半碗（補主食）+ 蛋豆腐 + 蒸青菜 + 未炸豆包 + 蘆筍番茄湯', id: 'Nasi merah/putih ½ + Tahu telur + Sayur kukus + Kulit tahu segar + Sup asparagus tomat' }
+      },
+      {
+        dow: 4, zh: '週四', id: 'Kamis',
+        breakfast: { zh: '地瓜半條 + 蛋豆腐 + 花椰菜 + 番茄 + 無糖豆漿', id: 'Ubi jalar ½ + Tahu telur + Brokoli + Tomat + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '小米飯半碗 + 蒸魚 + 蒸青菜 + 未炸豆包 + 番茄豆芽湯', id: 'Nasi millet ½ + Ikan kukus + Sayur kukus + Kulit tahu segar + Sup tomat tauge' },
+        dinner:    { zh: '南瓜泥半碗（取代糙米飯）+ 蒸肉片 + 燙青菜 + 芭樂半顆 + 高麗菜番茄海帶湯', id: 'Labu kuning kukus halus ½ (pengganti nasi) + Daging kukus + Sayur rebus + Jambu ½ + Sup kol tomat rumput laut' }
+      },
+      {
+        dow: 5, zh: '週五', id: 'Jumat',
+        breakfast: { zh: '藜麥半碗 + 蒸蛋 + 燙花椰菜 + 未炸豆包 + 無糖豆漿', id: 'Quinoa ½ + Telur kukus + Brokoli rebus + Kulit tahu segar + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '糙米/白飯半碗（補主食）+ 舒肥/蒸肉片 + 蒸青菜 + 皮蛋豆腐 + 蘆筍番茄湯', id: 'Nasi merah/putih ½ + Daging kukus + Sayur kukus + Tahu pitan + Sup asparagus tomat' },
+        dinner:    { zh: '地瓜半條 + 蒸魚/肉片 + 茶碗蒸 + 燙青菜 + 芭樂半顆 + 豆腐蔬菜湯', id: 'Ubi jalar ½ + Ikan/daging kukus + Telur kukus + Sayur rebus + Jambu ½ + Sup tahu sayur' }
+      },
+      {
+        dow: 6, zh: '週六', id: 'Sabtu',
+        breakfast: { zh: '地瓜半條 + 蒸蛋/豆腐 + 花椰菜 + 豆干 + 無糖豆漿', id: 'Ubi jalar ½ + Telur kukus/tahu + Brokoli + Tahu padat + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '藜麥飯半碗 + 蒸魚 + 地瓜葉 + 未炸豆包 + 鹹蛋 1/4 顆 + 海帶番茄湯', id: 'Nasi quinoa ½ + Ikan kukus + Daun ubi + Kulit tahu segar + Telur asin ¼ + Sup rumput laut tomat' },
+        dinner:    { zh: '糙米飯半碗 + 蒸肉片 + 燙青菜 + 豆包 + 芭樂半顆 + 蘑菇番茄湯', id: 'Nasi merah ½ + Daging kukus + Sayur rebus + Kulit tahu segar + Jambu ½ + Sup jamur tomat' }
+      },
+      {
+        dow: 0, zh: '週日', id: 'Minggu',
+        breakfast: { zh: '地瓜半條（補主食）+ 蛋豆腐 + 花椰菜 + 豆干 + 無糖豆漿', id: 'Ubi jalar ½ + Tahu telur + Brokoli + Tahu padat + Susu kedelai TANPA GULA' },
+        lunch:     { zh: '小米飯半碗 + 蒸豆腐 + 皮蛋豆腐 + 煮菠菜 + 芭樂半顆 + 番茄蔬菜湯', id: 'Nasi millet ½ + Tahu kukus + Tahu pitan + Bayam rebus + Jambu ½ + Sup tomat sayur' },
+        dinner:    { zh: '地瓜半條 + 蒸/烤魚 + 未炸豆包 + 煮蘆筍 + 海帶湯', id: 'Ubi jalar ½ + Ikan kukus/panggang + Kulit tahu segar + Asparagus rebus + Sup rumput laut' }
+      }
+    ];
 
-      <table class="menu-table">
-        <thead>
-          <tr>
-            <th style="width: 10%;">星期<span class="th-id">Hari</span></th>
-            <th style="width: 28%;">早餐<span class="th-id">Makan Pagi</span></th>
-            <th style="width: 31%;">午餐<span class="th-id">Makan Siang</span></th>
-            <th style="width: 31%;">晚餐<span class="th-id">Makan Malam</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Mon -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週一</span><span class="day-id">Senin</span></td>
-            <td>
-              <div class="m-zh">地瓜半條＋蒸蛋＋蒸花椰菜＋豆干＋無糖豆漿</div>
-              <div class="m-id">½ Ubi kukus + Telur kukus + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">糙米飯半碗＋蒸魚＋燙青菜＋皮蛋豆腐＋海帶番茄湯</div>
-              <div class="m-id">½ Nasi merah + Ikan kukus + Sayur rebus + Tahu pitan + Sup rumput laut tomat</div>
-            </td>
-            <td>
-              <div class="m-zh"><span class="hl">地瓜半條</span>＋蛋豆腐＋蒸花椰菜＋未炸豆包＋芭樂半顆＋高麗菜蘑菇湯</div>
-              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Kulit tahu segar + ½ Jambu biji + Sup kol jamur</div>
-            </td>
-          </tr>
-          <!-- Tue -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週二</span><span class="day-id">Selasa</span></td>
-            <td>
-              <div class="m-zh">小米飯/粥半碗＋豆干＋蒸花椰菜＋番茄＋芭樂半顆＋無糖豆漿</div>
-              <div class="m-id">½ Millet + Tahu kering + Brokoli + Tomat + ½ Jambu biji + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">藜麥飯半碗＋蛋豆腐＋燙青菜＋未炸豆包＋菠菜蛋花湯</div>
-              <div class="m-id">½ Nasi quinoa + Tahu telur + Sayur rebus + Kulit tahu segar + Sup bayam telur</div>
-            </td>
-            <td>
-              <div class="m-zh"><span class="hl">南瓜泥半碗(無地瓜)</span>＋蒸肉片＋燙青菜＋番茄豆腐蔬菜湯</div>
-              <div class="m-id">½ Labu kuning halus (tanpa ubi) + Daging kukus + Sayur rebus + Sup tomat tahu</div>
-            </td>
-          </tr>
-          <!-- Wed -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週三</span><span class="day-id">Rabu</span></td>
-            <td>
-              <div class="m-zh">藜麥半碗＋茶碗蒸＋蒸花椰菜＋芭樂半顆＋無糖豆漿</div>
-              <div class="m-id">½ Quinoa + Telur kukus + Brokoli + ½ Jambu biji + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">糙米飯半碗＋嫩豆腐＋<span class="hl">鹹蛋1/4顆</span>＋蒸青菜胡蘿蔔＋海帶湯</div>
-              <div class="m-id">½ Nasi merah + Tahu sutra + ¼ Telur asin + Sayur &amp; wortel + Sup rumput laut</div>
-            </td>
-            <td>
-              <div class="m-zh"><span class="hl">糙米/白飯半碗</span>＋蛋豆腐＋蒸青菜＋未炸豆包＋蘆筍番茄湯</div>
-              <div class="m-id">½ Nasi + Tahu telur + Sayur kukus + Kulit tahu segar + Sup asparagus tomat</div>
-            </td>
-          </tr>
-          <!-- Thu -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週四</span><span class="day-id">Kamis</span></td>
-            <td>
-              <div class="m-zh">地瓜半條＋蛋豆腐＋蒸花椰菜＋番茄＋無糖豆漿</div>
-              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Tomat + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">小米飯半碗＋蒸魚＋蒸青菜＋未炸豆包＋番茄豆芽湯</div>
-              <div class="m-id">½ Millet + Ikan kukus + Sayur kukus + Kulit tahu segar + Sup tomat tauge</div>
-            </td>
-            <td>
-              <div class="m-zh"><span class="hl">南瓜泥半碗(無飯)</span>＋蒸肉片＋燙青菜＋芭樂半顆＋高麗菜番茄海帶湯</div>
-              <div class="m-id">½ Labu halus (tanpa nasi) + Daging kukus + Sayur rebus + ½ Jambu + Sup kol tomat rumput laut</div>
-            </td>
-          </tr>
-          <!-- Fri -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週五</span><span class="day-id">Jumat</span></td>
-            <td>
-              <div class="m-zh">藜麥半碗＋蒸蛋＋燙花椰菜＋未炸豆包＋無糖豆漿</div>
-              <div class="m-id">½ Quinoa + Telur kukus + Brokoli + Kulit tahu segar + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh"><span class="hl">糙米/白飯半碗</span>＋舒肥/蒸肉片＋蒸青菜＋皮蛋豆腐＋蘆筍番茄湯</div>
-              <div class="m-id">½ Nasi + Daging kukus lembut + Sayur kukus + Tahu pitan + Sup asparagus tomat</div>
-            </td>
-            <td>
-              <div class="m-zh">地瓜半條＋蒸魚/肉片＋茶碗蒸＋燙青菜＋芭樂半顆＋豆腐蔬菜湯</div>
-              <div class="m-id">½ Ubi kukus + Ikan/Daging kukus + Telur kukus + Sayur + ½ Jambu + Sup tahu sayur</div>
-            </td>
-          </tr>
-          <!-- Sat -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週六</span><span class="day-id">Sabtu</span></td>
-            <td>
-              <div class="m-zh">地瓜半條＋蒸蛋/豆腐＋蒸花椰菜＋豆干＋無糖豆漿</div>
-              <div class="m-id">½ Ubi kukus + Telur/Tahu + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">藜麥飯半碗＋蒸魚＋地瓜葉＋未炸豆包＋<span class="hl">鹹蛋1/4顆</span>＋海帶番茄湯</div>
-              <div class="m-id">½ Quinoa + Ikan kukus + Daun ubi + Kulit tahu segar + ¼ Telur asin + Sup rumput laut tomat</div>
-            </td>
-            <td>
-              <div class="m-zh">糙米飯半碗＋蒸肉片＋燙青菜＋未炸豆包＋芭樂半顆＋蘑菇番茄湯</div>
-              <div class="m-id">½ Nasi merah + Daging kukus + Sayur rebus + Kulit tahu segar + ½ Jambu + Sup jamur tomat</div>
-            </td>
-          </tr>
-          <!-- Sun -->
-          <tr>
-            <td class="day-cell"><span class="day-zh">週日</span><span class="day-id">Minggu</span></td>
-            <td>
-              <div class="m-zh"><span class="hl">地瓜半條</span>＋蛋豆腐＋蒸花椰菜＋豆干＋無糖豆漿</div>
-              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
-            </td>
-            <td>
-              <div class="m-zh">小米飯半碗＋蒸豆腐＋皮蛋豆腐＋煮菠菜＋芭樂半顆＋番茄蔬菜湯</div>
-              <div class="m-id">½ Millet + Tahu kukus + Tahu pitan + Bayam rebus + ½ Jambu + Sup tomat sayur</div>
-            </td>
-            <td>
-              <div class="m-zh">地瓜半條＋蒸/烤魚＋未炸豆包＋煮蘆筍＋海帶湯</div>
-              <div class="m-id">½ Ubi kukus + Ikan kukus/panggang + Kulit tahu segar + Asparagus + Sup rumput laut</div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    const INGREDIENTS = [
+      { cat: '主食', zh: '地瓜 / 糙米 / 藜麥 / 小米', id: 'Ubi jalar / Beras merah / Quinoa / Millet', tip: '先浸泡多加水煮軟，每餐固定半碗或半條' },
+      { cat: '澱粉蔬菜', zh: '南瓜泥', id: 'Labu kuning kukus halus', tip: '屬主食澱粉，不可與飯/地瓜同時吃' },
+      { cat: '蛋類', zh: '蒸蛋 / 茶碗蒸', id: 'Telur kukus', tip: '軟嫩好吞嚥，優先選擇' },
+      { cat: '豆製品', zh: '蛋豆腐 / 嫩豆腐 / 豆干', id: 'Tahu telur / Tahu sutra / Tahu kering padat', tip: '植物性優質蛋白' },
+      { cat: '豆包', zh: '未炸豆包', id: 'Kulit tahu segar (TIDAK digoreng)', tip: '限買生鮮未油炸款' },
+      { cat: '魚肉', zh: '蒸魚 / 蒸肉片', id: 'Ikan kukus / Daging kukus ayam tanpa kulit / babi tanpa lemak', tip: '去皮去肥肉、清蒸為主' },
+      { cat: '蛋類限量', zh: '鹹蛋 / 皮蛋', id: 'Telur asin (maks ¼ butir) / Telur pitan', tip: '鹹蛋每週 2–3 次，每次限 1/4 顆' },
+      { cat: '葉菜', zh: '花椰菜 / 高麗菜 / 菠菜 / 地瓜葉', id: 'Brokoli / Kol / Bayam / Daun ubi', tip: '煮軟剪小段，起鍋淋 1 茶匙好油' },
+      { cat: '瓜果菇藻', zh: '番茄 / 蘆筍 / 豆芽 / 胡蘿蔔 / 蘑菇 / 海帶', id: 'Tomat / Asparagus / Tauge / Wortel / Jamur / Rumput laut', tip: '可輪替絲瓜/冬瓜/大黃瓜防脹氣' },
+      { cat: '水果飲品', zh: '芭樂 / 無糖豆漿', id: 'Jambu biji (buang biji, iris tipis) / Susu kedelai TANPA GULA', tip: '芭樂每次半顆去籽切薄片，不打果汁' },
+      { cat: '調味好油', zh: '蒜頭 / 屏東薄鹽醬油 / 橄欖油 1 茶匙', id: 'Bawang putih / Kecap asin rendah garam / Minyak zaitun 1 sdt', tip: '嚴禁含糖醬油膏與印尼甜醬油 Kecap Manis' }
+    ];
 
-    <!-- Bottom Tips Box -->
-    <div>
-      <div style="margin-top: 8px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 6px; padding: 7px 10px; font-size: 10.5px; line-height: 1.45;">
-        <strong style="color: #92400e;">★ 湯品輪替與彈性替換（Contoh Sup &amp; Penggantian）：</strong><br/>
-        • <strong>清湯範例</strong>：海帶湯（加豆腐/番茄/蘑菇/胡蘿蔔）、番茄蔬菜湯（番茄＋花椰菜＋高麗菜＋豆腐＋蘆筍），僅用<strong>蒜頭＋少許屏東薄鹽醬油</strong>提味，不勾芡不加糖。<br/>
-        <em style="color: #78350f;">Sup: Sup rumput laut atau sup tomat sayur (tahu, kol, brokoli, jamur, asparagus). Bumbu hanya bawang putih &amp; sedikit kecap asin, tanpa gula &amp; maizena.</em><br/>
-        • <strong>彈性替換</strong>：花椰菜可與絲瓜、冬瓜、大黃瓜、菠菜、地瓜葉輪替防脹氣；蒸肉片可用去皮雞腿肉或魚肉替換（<em>Brokoli boleh diganti oyong/labu air/bayam; daging babi boleh diganti ayam tanpa kulit atau ikan</em>）。
-      </div>
-      <div class="footer">
-        <span>服藥提醒：飯前藥／胰島素時間 ______________ ｜ 飯後藥時間 ______________</span>
-        <span>第 2 頁／共 2 頁（A4 彩色／黑白列印皆清晰）</span>
-      </div>
-    </div>
-  </div>
+    const QUICK_CHIPS = {
+      carb: ['地瓜半條 (Ubi ½)', '糙米飯半碗 (Nasi merah ½)', '藜麥飯半碗 (Quinoa ½)', '小米飯半碗 (Millet ½)', '南瓜泥半碗 (Labu ½)'],
+      protein: ['蒸蛋 (Telur kukus)', '蒸魚 (Ikan kukus)', '蒸肉片 (Daging kukus)', '嫩豆腐 (Tahu sutra)', '蛋豆腐 (Tahu telur)', '未炸豆包 (Kulit tahu)', '鹹蛋¼顆 (Telur asin ¼)', '皮蛋豆腐 (Tahu pitan)'],
+      veg: ['花椰菜 (Brokoli)', '燙青菜 (Sayur rebus)', '菠菜 (Bayam)', '地瓜葉 (Daun ubi)', '高麗菜 (Kol)', '海帶番茄湯 (Sup rumput laut)', '無糖豆漿 (Susu kedelai)', '芭樂半顆 (Jambu ½)']
+    };
 
+    const MEAL_LABELS = {
+      breakfast: { emoji: '🌅', zh: '早餐', id: 'Sarapan' },
+      lunch:     { emoji: '☀️', zh: '午餐', id: 'Makan Siang' },
+      dinner:    { emoji: '🌙', zh: '晚餐', id: 'Makan Malam' }
+    };
+
+    /* ======================== INDEXEDDB STORAGE ENGINE ======================== */
+    const DB_NAME = 'mama01_care_db';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'meals';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            store.createIndex('date', 'date', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGetAll() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve(record);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDelete(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    /* ======================== APP STATE ======================== */
+    let allRecords = [];
+    let currentMealType = 'breakfast';
+    let currentIntake = '100%';
+    let pendingPhotos = []; // array of dataURLs or https URLs
+    let lastSavedRecord = null;
+
+    let historyPeriodMode = 'day'; // 'day' | 'week' | 'month'
+    let historyAnchorDate = getTodayStr();
+    let historyViewMode = 'card'; // 'card' | 'table'
+    let selectedMenuDow = new Date().getDay();
+
+    const CFG_STORAGE = 'mama01_cfg_v2';
+    let appConfig = {
+      cloudUrl: '',
+      cloudToken: '',
+      familyName: '',
+      familyPhone: ''
+    };
+
+    /* ======================== DATE HELPERS ======================== */
+    function getTodayStr() {
+      const d = new Date();
+      return formatDateObj(d);
+    }
+    function formatDateObj(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+    function parseDateStr(str) {
+      const [y, m, d] = (str || getTodayStr()).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+    function getNowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+    function getWeekRange(anchorStr) {
+      const d = parseDateStr(anchorStr);
+      const dow = d.getDay(); // 0=Sun..6=Sat
+      const diffToMon = dow === 0 ? -6 : 1 - dow;
+      const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+      return { start: formatDateObj(mon), end: formatDateObj(sun), monDate: mon };
+    }
+    function getMonthRange(anchorStr) {
+      const d = parseDateStr(anchorStr);
+      const first = new Date(d.getFullYear(), d.getMonth(), 1);
+      const last = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+      return {
+        start: formatDateObj(first),
+        end: formatDateObj(last),
+        ym: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+      };
+    }
+
+    /* ======================== UI UTILITIES ======================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + tabName);
+      if (panel) panel.classList.add('active');
+      const btn = document.querySelector(`.dock-btn[data-tab="${tabName}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo(0, 0);
+      if (tabName === 'history') renderHistory();
+      if (tabName === 'menu') renderMenuTab();
+    }
+
+    /* ======================== TAB 1: FORM LOGIC ======================== */
+    function initFormDefaults() {
+      document.getElementById('mealDate').value = getTodayStr();
+      document.getElementById('mealTime').value = getNowTimeStr();
+      const hr = new Date().getHours();
+      if (hr < 10) selectMealType('breakfast');
+      else if (hr < 15) selectMealType('lunch');
+      else selectMealType('dinner');
+      renderQuickChips();
+      updateMenuHint();
+    }
+
+    function selectMealType(type) {
+      currentMealType = type;
+      document.querySelectorAll('.meal-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.meal === type);
+      });
+      updateMenuHint();
+    }
+
+    function updateMenuHint() {
+      const dateVal = document.getElementById('mealDate').value || getTodayStr();
+      const dow = parseDateStr(dateVal).getDay();
+      const dayMenu = WEEKLY_MENU.find((m) => m.dow === dow) || WEEKLY_MENU[0];
+      const item = dayMenu[currentMealType];
+      const ml = MEAL_LABELS[currentMealType];
+      document.getElementById('menuHintTitle').textContent = `${dayMenu.zh} (${dayMenu.id}) ${ml.zh} 建議菜單`;
+      document.getElementById('menuHintZh').textContent = item.zh;
+      document.getElementById('menuHintId').textContent = item.id;
+    }
+
+    function applySuggestedMenu() {
+      const zh = document.getElementById('menuHintZh').textContent;
+      document.getElementById('dishesInput').value = zh;
+      showToast('已帶入今日建議菜色！Menu diisi.');
+    }
+
+    function renderQuickChips() {
+      Object.keys(QUICK_CHIPS).forEach((group) => {
+        const container = document.getElementById('chips-' + group);
+        container.innerHTML = QUICK_CHIPS[group].map((label) =>
+          `<button type="button" class="chip-btn" onclick="appendDishChip('${escapeHtml(label)}')">+ ${escapeHtml(label)}</button>`
+        ).join('');
+      });
+    }
+
+    function appendDishChip(text) {
+      const ta = document.getElementById('dishesInput');
+      const cur = ta.value.trim();
+      ta.value = cur ? `${cur}、${text}` : text;
+    }
+
+    function syncCheckStyle(cb) {
+      const lbl = cb.closest('.check-item');
+      if (lbl) lbl.classList.toggle('checked', cb.checked);
+    }
+
+    function selectIntake(val) {
+      currentIntake = val;
+      document.querySelectorAll('.intake-opt').forEach((b) => {
+        b.classList.toggle('active', b.dataset.intake === val);
+      });
+    }
+
+    function checkBloodSugarAlert() {
+      const bs = Number(document.getElementById('bloodSugar').value);
+      const sym = document.getElementById('hypoSymptoms').value;
+      const isDanger = (bs > 0 && bs < 70) || (sym && sym !== '無異常' && sym !== '脹氣/吞嚥較慢');
+      document.getElementById('hypoAlertBanner').classList.toggle('show', isDanger);
+    }
+
+    /* Canvas Photo Compression (<= 960px, JPEG 0.78) */
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 960;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+              else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      for (const file of Array.from(fileList)) {
+        if (pendingPhotos.length >= 2) {
+          showToast('每餐最多上傳 2 張照片 / Maksimal 2 foto');
+          break;
+        }
+        try {
+          const dataUrl = await compressImageFile(file);
+          pendingPhotos.push(dataUrl);
+        } catch (err) {
+          showToast('照片讀取失敗，請重試');
+        }
+      }
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('galleryInput').value = '';
+      renderPhotoPreviews();
+    }
+
+    function removePendingPhoto(idx) {
+      pendingPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photoPreviewGrid');
+      if (!pendingPhotos.length) {
+        grid.innerHTML = '';
+        return;
+      }
+      grid.innerHTML = pendingPhotos.map((src, i) => {
+        const kb = src.startsWith('data:') ? Math.round((src.length * 0.75) / 1024) + ' KB' : '☁️ 雲端圖';
+        return `
+          <div class="photo-thumb-card">
+            <img src="${escapeHtml(src)}" alt="預覽照片 ${i + 1}" onclick="openLightbox('${escapeHtml(src)}', '預覽照片 ${i + 1}')" />
+            <button type="button" class="photo-del-btn" onclick="removePendingPhoto(${i})" aria-label="刪除照片">×</button>
+            <span class="photo-size-tag">${kb}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleSaveMeal(e) {
+      e.preventDefault();
+      const editingId = document.getElementById('editingId').value.trim();
+      const id = editingId || ('m_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const nowIso = new Date().toISOString();
+
+      const record = {
+        id,
+        date: document.getElementById('mealDate').value || getTodayStr(),
+        mealType: currentMealType,
+        mealTime: document.getElementById('mealTime').value || getNowTimeStr(),
+        dishes: document.getElementById('dishesInput').value.trim() || document.getElementById('menuHintZh').textContent,
+        check211: document.getElementById('check211').checked,
+        checkOrder: document.getElementById('checkOrder').checked,
+        checkOil: document.getElementById('checkOil').checked,
+        checkRedline: document.getElementById('checkRedline').checked,
+        checkStaple: document.getElementById('checkStaple').checked,
+        preMedTime: document.getElementById('preMedTime').value || '',
+        postMedTime: document.getElementById('postMedTime').value || '',
+        intake: currentIntake,
+        bloodSugar: document.getElementById('bloodSugar').value.trim(),
+        hypoSymptoms: document.getElementById('hypoSymptoms').value,
+        notes: document.getElementById('mealNotes').value.trim(),
+        photos: [...pendingPhotos],
+        synced: false,
+        createdAt: editingId ? ((allRecords.find(r => r.id === editingId) || {}).createdAt || nowIso) : nowIso,
+        updatedAt: nowIso
+      };
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 儲存中... Menyimpan...';
+
+      await dbPut(record);
+      let syncNote = '📱 已儲存至本機（可在「急救設定」綁定 Google 雲端跨手機同步）';
+
+      if (appConfig.cloudUrl) {
+        const syncedRes = await pushRecordToCloud(record);
+        if (syncedRes.ok) {
+          record.synced = true;
+          if (Array.isArray(syncedRes.photoUrls) && syncedRes.photoUrls.length) {
+            record.photos = syncedRes.photoUrls;
+          }
+          await dbPut(record);
+          syncNote = '☁️ 已即時同步至雲端（家屬手機可立即查看與看圖）';
+        } else {
+          syncNote = '📱 已安全存於本機（雲端暫時未連通，稍後可按「同步雲端」補傳）';
+        }
+      }
+
+      allRecords = await dbGetAll();
+      lastSavedRecord = record;
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>✅ 送出本餐紀錄 / Kirim Laporan Makan</span>';
+
+      document.getElementById('submitSyncStatus').textContent = syncNote;
+      document.getElementById('submitSuccessBox').classList.add('show');
+      resetFormAfterSave();
+      window.scrollTo(0, 0);
+      showToast('✅ 紀錄儲存成功！');
+    }
+
+    function resetFormAfterSave() {
+      document.getElementById('editingId').value = '';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('dishesInput').value = '';
+      document.getElementById('preMedTime').value = '';
+      document.getElementById('postMedTime').value = '';
+      document.getElementById('bloodSugar').value = '';
+      document.getElementById('hypoSymptoms').value = '無異常';
+      document.getElementById('mealNotes').value = '';
+      ['check211', 'checkOrder', 'checkOil', 'checkRedline', 'checkStaple'].forEach((id) => {
+        const cb = document.getElementById(id);
+        cb.checked = false;
+        syncCheckStyle(cb);
+      });
+      pendingPhotos = [];
+      renderPhotoPreviews();
+      selectIntake('100%');
+      checkBloodSugarAlert();
+    }
+
+    function startEditRecord(id) {
+      const rec = allRecords.find((r) => r.id === id);
+      if (!rec) return;
+      document.getElementById('editingId').value = rec.id;
+      document.getElementById('mealDate').value = rec.date;
+      document.getElementById('mealTime').value = rec.mealTime || '';
+      selectMealType(rec.mealType || 'breakfast');
+      document.getElementById('dishesInput').value = rec.dishes || '';
+      ['check211', 'checkOrder', 'checkOil', 'checkRedline', 'checkStaple'].forEach((k) => {
+        const cb = document.getElementById(k);
+        cb.checked = Boolean(rec[k]);
+        syncCheckStyle(cb);
+      });
+      document.getElementById('preMedTime').value = rec.preMedTime || '';
+      document.getElementById('postMedTime').value = rec.postMedTime || '';
+      selectIntake(rec.intake || '100%');
+      document.getElementById('bloodSugar').value = rec.bloodSugar || '';
+      document.getElementById('hypoSymptoms').value = rec.hypoSymptoms || '無異常';
+      document.getElementById('mealNotes').value = rec.notes || '';
+      pendingPhotos = Array.isArray(rec.photos) ? [...rec.photos] : [];
+      renderPhotoPreviews();
+      checkBloodSugarAlert();
+      document.getElementById('cancelEditBtn').style.display = 'flex';
+      document.getElementById('submitSuccessBox').classList.remove('show');
+      switchTab('log');
+      showToast('已載入紀錄進行編輯 / Mode Edit');
+    }
+
+    function cancelEditMode() {
+      resetFormAfterSave();
+      showToast('已取消編輯');
+    }
+
+    function copyLastLineSummary() {
+      if (!lastSavedRecord) return;
+      const r = lastSavedRecord;
+      const ml = MEAL_LABELS[r.mealType] || MEAL_LABELS.breakfast;
+      const passCount = [r.check211, r.checkOrder, r.checkOil, r.checkRedline, r.checkStaple].filter(Boolean).length;
+      const lines = [
+        `🍱 阿嬤用餐回報 ${r.date} ${ml.zh} (${r.mealTime})`,
+        `菜色：${r.dishes}`,
+        `控糖檢核：${passCount}/5 項達標`,
+        `進食量：${r.intake}` + (r.bloodSugar ? `｜血糖：${r.bloodSugar} mg/dL` : ''),
+        (r.preMedTime || r.postMedTime) ? `用藥：飯前 ${r.preMedTime || '-'} / 飯後 ${r.postMedTime || '-'}` : '',
+        r.hypoSymptoms && r.hypoSymptoms !== '無異常' ? `⚠️ 異常：${r.hypoSymptoms}` : '狀態：無異常',
+        r.notes ? `備註：${r.notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => showToast('📋 已複製 LINE 回報文字！')).catch(() => fallbackCopy(lines));
+      } else {
+        fallbackCopy(lines);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 已複製到剪貼簿！');
+    }
+
+    /* ======================== TAB 2: DAY / WEEK / MONTH QUERY ======================== */
+    function setPeriodMode(mode) {
+      historyPeriodMode = mode;
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.period === mode));
+      document.getElementById('historyDatePicker').style.display = mode === 'month' ? 'none' : 'block';
+      document.getElementById('historyMonthPicker').style.display = mode === 'month' ? 'block' : 'none';
+      renderHistory();
+    }
+
+    function shiftPeriod(delta) {
+      const d = parseDateStr(historyAnchorDate);
+      if (historyPeriodMode === 'day') {
+        d.setDate(d.getDate() + delta);
+      } else if (historyPeriodMode === 'week') {
+        d.setDate(d.getDate() + delta * 7);
+      } else {
+        d.setMonth(d.getMonth() + delta);
+      }
+      historyAnchorDate = formatDateObj(d);
+      renderHistory();
+    }
+
+    function onHistoryDatePick(val) {
+      if (!val) return;
+      historyAnchorDate = val;
+      renderHistory();
+    }
+
+    function onHistoryMonthPick(val) {
+      if (!val) return;
+      historyAnchorDate = val + '-01';
+      renderHistory();
+    }
+
+    function jumpToToday() {
+      historyAnchorDate = getTodayStr();
+      renderHistory();
+    }
+
+    function setHistoryView(mode) {
+      historyViewMode = mode;
+      document.getElementById('btnViewCard').classList.toggle('active', mode === 'card');
+      document.getElementById('btnViewTable').classList.toggle('active', mode === 'table');
+      renderHistory();
+    }
+
+    function getComplianceScore(r) {
+      return [r.check211, r.checkOrder, r.checkOil, r.checkRedline, r.checkStaple].filter(Boolean).length;
+    }
+
+    function isAlertRecord(r) {
+      const bs = Number(r.bloodSugar);
+      return (bs > 0 && bs < 70) ||
+        (r.hypoSymptoms && r.hypoSymptoms !== '無異常') ||
+        r.intake === '<30%';
+    }
+
+    function getFilteredPeriodRecords() {
+      let start, end;
+      if (historyPeriodMode === 'day') {
+        start = historyAnchorDate;
+        end = historyAnchorDate;
+      } else if (historyPeriodMode === 'week') {
+        const wr = getWeekRange(historyAnchorDate);
+        start = wr.start;
+        end = wr.end;
+      } else {
+        const mr = getMonthRange(historyAnchorDate);
+        start = mr.start;
+        end = mr.end;
+      }
+
+      const periodRecs = allRecords.filter((r) => r.date >= start && r.date <= end);
+      const mealFilter = document.getElementById('filterMeal').value;
+      const flagFilter = document.getElementById('filterFlag').value;
+      const kw = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+
+      const filtered = periodRecs.filter((r) => {
+        if (mealFilter !== 'all' && r.mealType !== mealFilter) return false;
+        if (flagFilter === 'issues' && !isAlertRecord(r) && getComplianceScore(r) === 5) return false;
+        if (flagFilter === 'photos' && (!r.photos || !r.photos.length)) return false;
+        if (kw) {
+          const hay = `${r.date} ${r.dishes} ${r.notes} ${r.hypoSymptoms}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const mealOrder = { breakfast: 1, lunch: 2, dinner: 3 };
+      filtered.sort((a, b) => {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        return (mealOrder[b.mealType] || 0) - (mealOrder[a.mealType] || 0);
+      });
+
+      return { start, end, periodRecs, filtered };
+    }
+
+    function renderHistory() {
+      const { start, end, periodRecs, filtered } = getFilteredPeriodRecords();
+
+      // Update period header & inputs
+      document.getElementById('historyDatePicker').value = historyAnchorDate;
+      document.getElementById('historyMonthPicker').value = historyAnchorDate.slice(0, 7);
+
+      if (historyPeriodMode === 'day') {
+        const dow = parseDateStr(historyAnchorDate).getDay();
+        const dm = WEEKLY_MENU.find((m) => m.dow === dow);
+        document.getElementById('periodLabel').textContent = `${historyAnchorDate} (${dm ? dm.zh : ''})`;
+      } else if (historyPeriodMode === 'week') {
+        document.getElementById('periodLabel').textContent = `${start} ~ ${end}`;
+      } else {
+        document.getElementById('periodLabel').textContent = `${historyAnchorDate.slice(0, 4)} 年 ${Number(historyAnchorDate.slice(5, 7))} 月`;
+      }
+
+      // Render Day 3-meal status or Week 7-day matrix
+      const dayWrap = document.getElementById('dayStatusWrap');
+      const weekWrap = document.getElementById('weekMatrixWrap');
+
+      if (historyPeriodMode === 'day') {
+        dayWrap.style.display = 'grid';
+        weekWrap.style.display = 'none';
+        dayWrap.innerHTML = ['breakfast', 'lunch', 'dinner'].map((mt) => {
+          const found = periodRecs.find((r) => r.mealType === mt);
+          const ml = MEAL_LABELS[mt];
+          const bg = found ? (isAlertRecord(found) ? 'var(--red-bg)' : 'var(--green-bg)') : '#F3F4F6';
+          const bc = found ? (isAlertRecord(found) ? 'var(--red-border)' : 'var(--green-border)') : 'var(--border)';
+          const st = found ? (isAlertRecord(found) ? '⚠️ 需留意' : `✅ ${found.mealTime || '已回報'}`) : '⚪ 未回報';
+          return `
+            <div style="background:${bg}; border:1px solid ${bc}; border-radius:10px; padding:8px 6px; text-align:center;">
+              <div style="font-size:13px; font-weight:800;">${ml.emoji} ${ml.zh}</div>
+              <div style="font-size:11.5px; font-weight:700; margin-top:2px;">${st}</div>
+            </div>
+          `;
+        }).join('');
+      } else if (historyPeriodMode === 'week') {
+        dayWrap.style.display = 'none';
+        weekWrap.style.display = 'block';
+        const { monDate } = getWeekRange(historyAnchorDate);
+        const todayStr = getTodayStr();
+        const dowNames = ['一', '二', '三', '四', '五', '六', '日'];
+        let html = '';
+        for (let i = 0; i < 7; i++) {
+          const dObj = new Date(monDate.getFullYear(), monDate.getMonth(), monDate.getDate() + i);
+          const dStr = formatDateObj(dObj);
+          const dRecs = periodRecs.filter((r) => r.date === dStr);
+          const dots = ['breakfast', 'lunch', 'dinner'].map((mt) => {
+            const rec = dRecs.find((r) => r.mealType === mt);
+            if (!rec) return '<span class="wm-dot"></span>';
+            if (isAlertRecord(rec)) return '<span class="wm-dot alert"></span>';
+            if (getComplianceScore(rec) < 5) return '<span class="wm-dot warn"></span>';
+            return '<span class="wm-dot ok"></span>';
+          }).join('');
+          html += `
+            <div class="wm-day ${dStr === todayStr ? 'today' : ''}" onclick="historyAnchorDate='${dStr}'; setPeriodMode('day');">
+              <div class="wm-dow">週${dowNames[i]}</div>
+              <div class="wm-num">${dObj.getDate()}</div>
+              <div class="wm-dots">${dots}</div>
+            </div>
+          `;
+        }
+        document.getElementById('weekMatrix').innerHTML = html;
+      } else {
+        dayWrap.style.display = 'none';
+        weekWrap.style.display = 'none';
+      }
+
+      // Compute Real KPIs (over periodRecs)
+      const total = periodRecs.length;
+      const withPhoto = periodRecs.filter((r) => r.photos && r.photos.length > 0).length;
+      const fullComply = periodRecs.filter((r) => getComplianceScore(r) === 5).length;
+      const goodIntake = periodRecs.filter((r) => r.intake === '100%' || r.intake === '75%').length;
+      const alerts = periodRecs.filter((r) => isAlertRecord(r)).length;
+      const withMed = periodRecs.filter((r) => r.preMedTime || r.postMedTime).length;
+
+      document.getElementById('kpiCount').textContent = total;
+      document.getElementById('kpiPhotoRate').textContent = total ? `拍照率 ${Math.round((withPhoto / total) * 100)}% (${withPhoto}/${total})` : '尚無照片';
+      document.getElementById('kpiComply').textContent = total ? `${Math.round((fullComply / total) * 100)}%` : '--%';
+      document.getElementById('kpiComplySub').textContent = `${fullComply}/${total} 餐全達標`;
+      document.getElementById('kpiIntake').textContent = total ? `${Math.round((goodIntake / total) * 100)}%` : '--%';
+      document.getElementById('kpiAlerts').textContent = alerts;
+      document.getElementById('kpiMedCount').textContent = `用藥紀錄 ${withMed} 餐`;
+
+      // Render List / Table / Empty
+      const listEl = document.getElementById('historyListContainer');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">📭</div>
+            <div class="zh">本區間尚無用餐紀錄</div>
+            <div class="id">Belum ada catatan makan untuk periode ini.</div>
+            <button type="button" class="btn-mini" style="padding:10px 16px; background:#B45309; color:#fff;" onclick="switchTab('log')">📝 立即新增一筆紀錄 / Tambah Laporan</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (historyViewMode === 'table') {
+        const rows = filtered.map((r) => {
+          const ml = MEAL_LABELS[r.mealType] || MEAL_LABELS.breakfast;
+          const score = getComplianceScore(r);
+          const photoHtml = (r.photos && r.photos.length)
+            ? `<img src="${escapeHtml(r.photos[0])}" style="width:48px;height:36px;object-fit:cover;border-radius:6px;cursor:zoom-in;" onclick="openLightbox('${escapeHtml(r.photos[0])}', '${escapeHtml(r.date + ' ' + ml.zh + ' ' + r.dishes)}')" />`
+            : '<span style="color:#9CA3AF;">無</span>';
+          return `
+            <tr>
+              <td style="white-space:nowrap;"><strong>${escapeHtml(r.date)}</strong><br>${ml.emoji} ${ml.zh} ${escapeHtml(r.mealTime || '')}</td>
+              <td>${photoHtml}</td>
+              <td>${escapeHtml(r.dishes)}</td>
+              <td style="white-space:nowrap;">${score}/5 項</td>
+              <td style="white-space:nowrap;">${escapeHtml(r.intake)}${r.bloodSugar ? '<br>血糖 ' + escapeHtml(r.bloodSugar) : ''}</td>
+              <td style="white-space:nowrap;">前 ${escapeHtml(r.preMedTime || '-')}<br>後 ${escapeHtml(r.postMedTime || '-')}</td>
+              <td>${escapeHtml(r.hypoSymptoms || '無異常')}${r.notes ? '<br><span style="color:#6B7280;">' + escapeHtml(r.notes) + '</span>' : ''}</td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="rec-act-btn" onclick="startEditRecord('${escapeHtml(r.id)}')">編輯</button>
+                <button type="button" class="rec-act-btn del" onclick="confirmDeleteRecord('${escapeHtml(r.id)}')">刪</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        listEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>日期/餐別</th>
+                  <th>照片</th>
+                  <th>菜色內容</th>
+                  <th>211檢核</th>
+                  <th>進食/血糖</th>
+                  <th>用藥時間</th>
+                  <th>狀態/備註</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      // Card View
+      listEl.innerHTML = filtered.map((r) => {
+        const ml = MEAL_LABELS[r.mealType] || MEAL_LABELS.breakfast;
+        const score = getComplianceScore(r);
+        const alert = isAlertRecord(r);
+        const cardCls = alert ? 'record-card has-alert' : (score < 5 ? 'record-card has-warn' : 'record-card');
+        const scoreBadge = score === 5
+          ? `<span class="badge badge-ok">✅ 5/5 達標</span>`
+          : `<span class="badge badge-warn">⚠️ ${score}/5 項</span>`;
+        const alertBadge = alert ? `<span class="badge badge-red">🚨 需關注</span>` : '';
+        const syncBadge = r.synced
+          ? `<span class="badge badge-sync">☁️ 雲端</span>`
+          : `<span class="badge badge-local">📱 本機</span>`;
+
+        const photosHtml = (r.photos && r.photos.length)
+          ? `<div class="rec-photos">${r.photos.map((src, idx) =>
+              `<img class="rec-photo-img" src="${escapeHtml(src)}" alt="餐點照片 ${idx + 1}" onclick="openLightbox('${escapeHtml(src)}', '${escapeHtml(r.date + ' ' + ml.zh + ' (' + (r.mealTime || '') + ') — ' + r.dishes)}')" />`
+            ).join('')}</div>`
+          : '';
+
+        return `
+          <article class="${cardCls}">
+            <div class="rec-head">
+              <div class="rec-date-meal">${escapeHtml(r.date)} · ${ml.emoji} ${ml.zh} <span style="font-weight:600;color:var(--text-muted);font-size:13px;">${escapeHtml(r.mealTime || '')}</span></div>
+              <div class="rec-badges">${scoreBadge}${alertBadge}${syncBadge}</div>
+            </div>
+            ${photosHtml}
+            <div class="rec-dishes"><strong>🍽️ 菜色：</strong>${escapeHtml(r.dishes)}</div>
+            <div class="rec-meta">
+              <span>😋 進食：<strong>${escapeHtml(r.intake)}</strong></span>
+              ${r.bloodSugar ? `<span>🩸 血糖：<strong>${escapeHtml(r.bloodSugar)} mg/dL</strong></span>` : ''}
+              ${r.preMedTime ? `<span>💉 飯前藥：${escapeHtml(r.preMedTime)}</span>` : ''}
+              ${r.postMedTime ? `<span>💊 飯後藥：${escapeHtml(r.postMedTime)}</span>` : ''}
+              <span>🩺 狀態：<strong>${escapeHtml(r.hypoSymptoms || '無異常')}</strong></span>
+            </div>
+            ${r.notes ? `<div style="font-size:12.5px; color:var(--text-sub); margin-top:6px;">📝 備註：${escapeHtml(r.notes)}</div>` : ''}
+            <div class="rec-actions">
+              <button type="button" class="rec-act-btn" onclick="startEditRecord('${escapeHtml(r.id)}')">✏️ 編輯</button>
+              <button type="button" class="rec-act-btn del" onclick="confirmDeleteRecord('${escapeHtml(r.id)}')">🗑️ 刪除</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function confirmDeleteRecord(id) {
+      if (!confirm('確定要刪除這筆用餐紀錄嗎？\nHapus laporan makan ini?')) return;
+      await dbDelete(id);
+      if (appConfig.cloudUrl) {
+        deleteRecordFromCloud(id);
+      }
+      allRecords = await dbGetAll();
+      renderHistory();
+      showToast('已刪除紀錄');
+    }
+
+    function exportCurrentCsv() {
+      const { start, end, filtered } = getFilteredPeriodRecords();
+      if (!filtered.length) {
+        showToast('目前區間沒有資料可匯出');
+        return;
+      }
+      const headers = ['日期', '餐別', '開飯時間', '菜色', '211餐盤', '進食順序', '淋1茶匙好油', '遵守5紅線', '主食正確', '飯前藥時間', '飯後藥時間', '進食量', '血糖', '狀態異常', '備註', '照片數'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = filtered.map((r) => [
+        r.date,
+        (MEAL_LABELS[r.mealType] || {}).zh || r.mealType,
+        r.mealTime,
+        r.dishes,
+        r.check211 ? 'Y' : 'N',
+        r.checkOrder ? 'Y' : 'N',
+        r.checkOil ? 'Y' : 'N',
+        r.checkRedline ? 'Y' : 'N',
+        r.checkStaple ? 'Y' : 'N',
+        r.preMedTime,
+        r.postMedTime,
+        r.intake,
+        r.bloodSugar,
+        r.hypoSymptoms,
+        r.notes,
+        (r.photos || []).length
+      ].map(esc).join(','));
+
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `阿嬤三餐紀錄_${start}_至_${end}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('📥 已下載 CSV 報表！');
+    }
+
+    /* ======================== TAB 3: MENU & INGREDIENTS ======================== */
+    function renderMenuTab() {
+      const tabsEl = document.getElementById('dowTabs');
+      tabsEl.innerHTML = WEEKLY_MENU.map((m) => `
+        <button type="button" class="dow-btn ${m.dow === selectedMenuDow ? 'active' : ''}" onclick="selectedMenuDow=${m.dow}; renderMenuTab();">
+          ${m.zh}
+          <span class="id">${m.id.slice(0, 3)}</span>
+        </button>
+      `).join('');
+
+      const item = WEEKLY_MENU.find((m) => m.dow === selectedMenuDow) || WEEKLY_MENU[0];
+      document.getElementById('dowMenuDetail').innerHTML = `
+        <div class="menu-meal-card">
+          <span class="menu-meal-tag tag-b">🌅 早餐 Sarapan</span>
+          <div style="font-size:14.5px; font-weight:800;">${escapeHtml(item.breakfast.zh)}</div>
+          <div style="font-size:12.5px; color:var(--text-sub); margin-top:2px;">${escapeHtml(item.breakfast.id)}</div>
+        </div>
+        <div class="menu-meal-card">
+          <span class="menu-meal-tag tag-l">☀️ 午餐 Makan Siang</span>
+          <div style="font-size:14.5px; font-weight:800;">${escapeHtml(item.lunch.zh)}</div>
+          <div style="font-size:12.5px; color:var(--text-sub); margin-top:2px;">${escapeHtml(item.lunch.id)}</div>
+        </div>
+        <div class="menu-meal-card">
+          <span class="menu-meal-tag tag-d">🌙 晚餐 Makan Malam</span>
+          <div style="font-size:14.5px; font-weight:800;">${escapeHtml(item.dinner.zh)}</div>
+          <div style="font-size:12.5px; color:var(--text-sub); margin-top:2px;">${escapeHtml(item.dinner.id)}</div>
+        </div>
+      `;
+      renderIngredients();
+    }
+
+    function renderIngredients() {
+      const q = (document.getElementById('ingSearch').value || '').trim().toLowerCase();
+      const rows = INGREDIENTS.filter((it) => {
+        if (!q) return true;
+        return `${it.cat} ${it.zh} ${it.id} ${it.tip}`.toLowerCase().includes(q);
+      });
+      document.getElementById('ingTableBody').innerHTML = rows.map((it) => `
+        <tr>
+          <td style="white-space:nowrap; font-weight:800; color:var(--accent);">${escapeHtml(it.cat)}</td>
+          <td style="font-weight:700;">${escapeHtml(it.zh)}</td>
+          <td style="color:#065F46; font-weight:600;">${escapeHtml(it.id)}</td>
+          <td style="color:var(--text-sub); font-size:12px;">${escapeHtml(it.tip)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* ======================== TAB 4: EMERGENCY & CLOUD SYNC ======================== */
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CFG_STORAGE);
+        if (raw) Object.assign(appConfig, JSON.parse(raw));
+      } catch (e) {}
+
+      // Support auto-binding via URL query (?api=...&token=...&phone=...&name=...)
+      const params = new URLSearchParams(window.location.search);
+      let updatedFromUrl = false;
+      if (params.get('api')) { appConfig.cloudUrl = params.get('api').trim(); updatedFromUrl = true; }
+      if (params.get('token')) { appConfig.cloudToken = params.get('token').trim(); updatedFromUrl = true; }
+      if (params.get('phone')) { appConfig.familyPhone = params.get('phone').trim(); updatedFromUrl = true; }
+      if (params.get('name')) { appConfig.familyName = params.get('name').trim(); updatedFromUrl = true; }
+
+      if (updatedFromUrl) {
+        localStorage.setItem(CFG_STORAGE, JSON.stringify(appConfig));
+        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+        showToast('☁️ 已自動完成雲端連線綁定！');
+      }
+
+      document.getElementById('cloudApiUrl').value = appConfig.cloudUrl || '';
+      document.getElementById('cloudApiToken').value = appConfig.cloudToken || '';
+      document.getElementById('familyNameInput').value = appConfig.familyName || '';
+      document.getElementById('familyPhoneInput').value = appConfig.familyPhone || '';
+      renderEmergencyCallBtn();
+      updateHeaderSyncBadge();
+    }
+
+    function saveEmergencyContact() {
+      appConfig.familyName = document.getElementById('familyNameInput').value.trim();
+      appConfig.familyPhone = document.getElementById('familyPhoneInput').value.trim();
+      localStorage.setItem(CFG_STORAGE, JSON.stringify(appConfig));
+      renderEmergencyCallBtn();
+      showToast('📞 已儲存家屬緊急聯絡電話！');
+    }
+
+    function renderEmergencyCallBtn() {
+      const wrap = document.getElementById('emergencyCallWrap');
+      if (appConfig.familyPhone) {
+        const cleanTel = appConfig.familyPhone.replace(/[^0-9+]/g, '');
+        wrap.innerHTML = `<a class="call-btn" href="tel:${escapeHtml(cleanTel)}">📞 一鍵撥打 ${escapeHtml(appConfig.familyName || '家屬')} (${escapeHtml(appConfig.familyPhone)})</a>`;
+      } else {
+        wrap.innerHTML = `<div style="font-size:12.5px; color:#991B1B; margin-top:6px;">💡 請於下方設定家屬電話，即可顯示一鍵撥號按鈕。</div>`;
+      }
+    }
+
+    function updateHeaderSyncBadge() {
+      const badge = document.getElementById('headerSyncBadge');
+      const txt = document.getElementById('headerSyncText');
+      if (appConfig.cloudUrl) {
+        badge.classList.add('online');
+        txt.textContent = '☁️ 雲端同步中';
+      } else {
+        badge.classList.remove('online');
+        txt.textContent = '📱 本機儲存';
+      }
+    }
+
+    async function saveCloudConfig() {
+      appConfig.cloudUrl = document.getElementById('cloudApiUrl').value.trim();
+      appConfig.cloudToken = document.getElementById('cloudApiToken').value.trim();
+      localStorage.setItem(CFG_STORAGE, JSON.stringify(appConfig));
+      updateHeaderSyncBadge();
+
+      const msgEl = document.getElementById('cloudStatusMsg');
+      if (!appConfig.cloudUrl) {
+        msgEl.textContent = '已切換回純本機儲存模式。';
+        showToast('已儲存設定');
+        return;
+      }
+
+      msgEl.textContent = '⏳ 正在測試雲端連線...';
+      try {
+        const sep = appConfig.cloudUrl.includes('?') ? '&' : '?';
+        const url = `${appConfig.cloudUrl}${sep}action=ping&token=${encodeURIComponent(appConfig.cloudToken || '')}`;
+        const res = await fetch(url, { method: 'GET' });
+        const data = await res.json();
+        if (data && data.ok) {
+          msgEl.textContent = '✅ 雲端連線成功！現在可跨手機即時同步餐點紀錄與照片。';
+          showToast('☁️ 雲端連線成功！');
+          await syncAllNow();
+        } else {
+          msgEl.textContent = '⚠️ 雲端回應異常：' + ((data && data.error) || '請確認權限設為「所有人」');
+        }
+      } catch (err) {
+        msgEl.textContent = '⚠️ 無法連線，請確認 Apps Script 網址正確且已部署為「所有人」可存取。';
+      }
+    }
+
+    async function pushRecordToCloud(record) {
+      if (!appConfig.cloudUrl) return { ok: false };
+      try {
+        const res = await fetch(appConfig.cloudUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save',
+            token: appConfig.cloudToken || '',
+            record
+          })
+        });
+        return await res.json();
+      } catch (e) {
+        return { ok: false, error: String(e) };
+      }
+    }
+
+    async function deleteRecordFromCloud(id) {
+      if (!appConfig.cloudUrl) return;
+      try {
+        await fetch(appConfig.cloudUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', token: appConfig.cloudToken || '', id })
+        });
+      } catch (e) {}
+    }
+
+    async function pullFromCloud(showFeedback = false) {
+      if (!appConfig.cloudUrl) {
+        if (showFeedback) showToast('尚未設定雲端網址，請至「急救設定」綁定');
+        return;
+      }
+      try {
+        const sep = appConfig.cloudUrl.includes('?') ? '&' : '?';
+        const url = `${appConfig.cloudUrl}${sep}action=list&token=${encodeURIComponent(appConfig.cloudToken || '')}`;
+        const res = await fetch(url, { method: 'GET' });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.records)) {
+          for (const rec of data.records) {
+            await dbPut(rec);
+          }
+          allRecords = await dbGetAll();
+          renderHistory();
+          if (showFeedback) showToast(`☁️ 已同步 ${data.records.length} 筆雲端紀錄！`);
+        } else if (showFeedback) {
+          showToast('同步失敗：' + ((data && data.error) || '未知錯誤'));
+        }
+      } catch (e) {
+        if (showFeedback) showToast('雲端同步連線失敗');
+      }
+    }
+
+    async function syncAllNow() {
+      if (!appConfig.cloudUrl) {
+        showToast('請先填入 Google Apps Script 網址');
+        return;
+      }
+      const unsynced = allRecords.filter((r) => !r.synced);
+      let pushed = 0;
+      for (const r of unsynced) {
+        const res = await pushRecordToCloud(r);
+        if (res && res.ok) {
+          r.synced = true;
+          if (Array.isArray(res.photoUrls) && res.photoUrls.length) r.photos = res.photoUrls;
+          await dbPut(r);
+          pushed++;
+        }
+      }
+      await pullFromCloud(false);
+      showToast(`☁️ 雙向同步完成（上傳 ${pushed} 筆，總計 ${allRecords.length} 筆）`);
+    }
+
+    function copyCaregiverMagicLink() {
+      if (!appConfig.cloudUrl) {
+        showToast('請先填入並儲存雲端網址');
+        return;
+      }
+      const base = window.location.origin + window.location.pathname;
+      const q = new URLSearchParams();
+      q.set('api', appConfig.cloudUrl);
+      if (appConfig.cloudToken) q.set('token', appConfig.cloudToken);
+      if (appConfig.familyPhone) q.set('phone', appConfig.familyPhone);
+      if (appConfig.familyName) q.set('name', appConfig.familyName);
+      const magicUrl = `${base}?${q.toString()}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(magicUrl).then(() => showToast('🔗 已複製看護專屬連結，傳到 LINE 打開即可！')).catch(() => fallbackCopy(magicUrl));
+      } else {
+        fallbackCopy(magicUrl);
+      }
+    }
+
+    async function exportAllJson() {
+      const records = await dbGetAll();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: 'mama01-care',
+        count: records.length,
+        records
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mama01_backup_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`📤 已匯出 ${records.length} 筆完整備份`);
+    }
+
+    async function importAllJson(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const list = Array.isArray(data) ? data : (data.records || []);
+        for (const rec of list) {
+          if (rec && rec.id && rec.date) await dbPut(rec);
+        }
+        allRecords = await dbGetAll();
+        renderHistory();
+        showToast(`📥 成功匯入 ${list.length} 筆紀錄！`);
+      } catch (e) {
+        showToast('JSON 檔案格式不正確');
+      }
+    }
+
+    /* ======================== LIGHTBOX ======================== */
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    /* ======================== BOOTSTRAP ======================== */
+    (async function boot() {
+      loadConfig();
+      initFormDefaults();
+      allRecords = await dbGetAll();
+      renderHistory();
+      renderMenuTab();
+      if (appConfig.cloudUrl) {
+        pullFromCloud(false);
+      }
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
 </body>
 </html>
