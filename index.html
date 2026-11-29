@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="80歲糖尿病長輩三餐控糖供餐指引與中印雙語廚房菜單（印尼看護專用・可列印A4）" />
+  <title>阿嬤糖尿病三餐中印雙語廚房菜單 / Menu Harian Diabetes Nenek</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1f2937;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      line-height: 1.35;
+    }
+    .page {
+      width: 194mm;
+      height: 281mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 3px solid #d97706;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 0.5px;
+    }
+    .header-title .sub-id {
+      font-size: 13px;
+      font-weight: 700;
+      color: #b45309;
+      margin-top: 2px;
+    }
+    .header-badge {
+      background: #fef3c7;
+      border: 1.5px solid #d97706;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    /* Section Title */
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sec-title span.id-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    /* Top Row: Plate + Eating Order */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+    .plate-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .plate-legend {
+      flex: 1;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .dot-veg { background: #16a34a; }
+    .dot-pro { background: #d97706; }
+    .dot-carb { background: #2563eb; }
+    .zh { font-weight: 800; color: #111827; font-size: 11.5px; }
+    .id { color: #4b5563; font-size: 10px; font-weight: 600; }
+
+    /* Eating order steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .step-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #d97706;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .oil-note {
+      margin-top: 6px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10.5px;
+      color: #065f46;
+    }
+
+    /* Prohibitions */
+    .ban-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .ban-item {
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      border-radius: 6px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .ban-x {
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .ban-zh {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #991b1b;
+    }
+    .ban-id {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    /* Emergency Box */
+    .emergency {
+      border: 2px solid #dc2626;
+      background: #fff5f5;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+    }
+    .emergency-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #fecaca;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+    .emergency-head .title {
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .emergency-head .phone {
+      font-size: 11px;
+      font-weight: 800;
+      color: #111827;
+      background: #ffffff;
+      border: 1px dashed #dc2626;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .emergency-body {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      font-size: 10.5px;
+    }
+    .emergency-body strong { color: #991b1b; }
+
+    /* Ingredient Dictionary Table */
+    .ing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .ing-table th {
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 800;
+      padding: 4px 6px;
+      border: 1px solid #d97706;
+      text-align: left;
+    }
+    .ing-table td {
+      padding: 3.5px 6px;
+      border: 1px solid #d1d5db;
+      vertical-align: middle;
+    }
+    .ing-table tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    /* Page 2: 7-Day Menu Table */
+    .rules-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .rule-pill {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10px;
+    }
+    .rule-pill .r-zh { font-weight: 800; color: #92400e; font-size: 11px; }
+    .rule-pill .r-id { color: #78350f; font-weight: 600; font-size: 9.5px; margin-top: 1px; }
+
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .menu-table th {
+      background: #92400e;
+      color: #ffffff;
+      padding: 7px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid #78350f;
+      text-align: center;
+    }
+    .menu-table th .th-id {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+    .menu-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8.5px 7px;
+      vertical-align: top;
+    }
+    .menu-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .day-cell {
+      background: #fef3c7 !important;
+      text-align: center;
+      vertical-align: middle !important;
+      font-weight: 900;
+      color: #78350f;
+    }
+    .day-zh { font-size: 15.5px; display: block; }
+    .day-id { font-size: 11px; font-weight: 700; color: #b45309; display: block; margin-top: 2px; }
+
+    .m-zh {
+      font-size: 12.2px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+    .m-id {
+      font-size: 10.2px;
+      font-weight: 600;
+      color: #4b5563;
+      line-height: 1.32;
+    }
+    .hl {
+      color: #b45309;
+      text-decoration: underline;
+      text-decoration-color: #f59e0b;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1.5px solid #e5e7eb;
+      padding-top: 4px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    /* Web / Mobile Screen View (hidden or reset when printing) */
+    .web-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1f2937;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .web-toolbar-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .web-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s;
+    }
+    .tb-btn:hover { opacity: 0.88; }
+    .tb-nav { background: #374151; color: #f9fafb; }
+    .tb-print { background: #d97706; color: #ffffff; }
+    .tb-pdf { background: #059669; color: #ffffff; }
+
+    @media screen {
+      body {
+        background: #f3f4f6;
+        padding-bottom: 32px;
+      }
+      .page {
+        background: #ffffff;
+        margin: 20px auto;
+        padding: 8mm;
+        width: 210mm;
+        min-height: 297mm;
+        height: auto;
+        overflow: visible;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+        border-radius: 6px;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 12px 0;
+        padding: 14px 12px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .header-badge { text-align: left; }
+      .top-grid,
+      .redline-grid,
+      .rules-bar {
+        grid-template-columns: 1fr !important;
+      }
+      .plate-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .menu-table {
+        table-layout: auto;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ing-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .page {
+        margin: 0;
+        padding: 0;
+        width: 194mm;
+        height: 281mm;
+        overflow: hidden;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="web-toolbar no-print">
+    <div class="web-toolbar-title">🍱 阿嬤糖尿病三餐中印雙語廚房菜單 / Menu Diabetes Nenek</div>
+    <div class="web-toolbar-actions">
+      <a class="tb-btn tb-nav" href="#page-rules">📋 守則與買菜 / Aturan</a>
+      <a class="tb-btn tb-nav" href="#page-menu">📅 7天菜單 / Menu 7 Hari</a>
+      <button class="tb-btn tb-print" onclick="window.print()">🖨️ 列印 A4 / Cetak</button>
+      <a class="tb-btn tb-pdf" href="./阿嬤糖尿病三餐中印雙語廚房菜單.pdf" download>📄 下載 PDF / Unduh PDF</a>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: RULES, PLATE, EMERGENCY & DICTIONARY ==================== -->
+  <div class="page" id="page-rules">
+    <div>
+      <div class="header">
+        <div class="header-title">
+          <h1>阿嬤糖尿病每日供餐守則（廚房冰箱版）</h1>
+          <div class="sub-id">Panduan Makan Diabetes untuk Nenek (Tempel di Kulkas)</div>
+        </div>
+        <div class="header-badge">
+          第 1 頁／共 2 頁<br/>Halaman 1 / 2
+        </div>
+      </div>
+
+      <!-- Plate & Order -->
+      <div class="top-grid">
+        <div class="card">
+          <div class="sec-title">
+            <span>一、每餐分格餐盤比例</span>
+            <span class="id-text">Porsi Piring Setiap Makan</span>
+          </div>
+          <div class="plate-wrap">
+            <!-- 211 Plate SVG -->
+            <svg width="108" height="108" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#374151" stroke-width="3"/>
+              <!-- Left half: Vegetables (1/2) -->
+              <path d="M 60 6 A 54 54 0 0 0 60 114 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <!-- Top-right quarter: Protein (1/4) -->
+              <path d="M 60 6 A 54 54 0 0 1 114 60 L 60 60 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <!-- Bottom-right quarter: Carbs (1/4) -->
+              <path d="M 114 60 A 54 54 0 0 1 60 114 L 60 60 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <!-- Labels -->
+              <text x="34" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">1/2</text>
+              <text x="34" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">蔬菜</text>
+              <text x="34" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">Sayur</text>
+
+              <text x="85" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">1/4</text>
+              <text x="85" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">蛋白質</text>
+              <text x="85" y="56" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Protein</text>
+
+              <text x="80" y="75" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1d4ed8">1/4</text>
+              <text x="80" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">澱粉</text>
+              <text x="80" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">Nasi/Ubi</text>
+            </svg>
+
+            <div class="plate-legend">
+              <div class="legend-item">
+                <span class="dot dot-veg"></span>
+                <div>
+                  <div class="zh">1/2 蔬菜（煮軟切小段）</div>
+                  <div class="id">½ Sayur empuk, potong kecil</div>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-pro"></span>
+                <div>
+                  <div class="zh">1/4 魚、蛋、豆腐、瘦肉</div>
+                  <div class="id">¼ Ikan, telur, tahu, daging tanpa lemak</div>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-carb"></span>
+                <div>
+                  <div class="zh">1/4 主食（飯半碗或地瓜半條）</div>
+                  <div class="id">¼ Nasi ½ mangkuk atau ½ ubi (wajib ada!)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">
+            <span>二、進食順序與好油</span>
+            <span class="id-text">Urutan Makan &amp; Minyak</span>
+          </div>
+          <div class="steps">
+            <div class="step-box">
+              <div class="step-num">1</div>
+              <div>
+                <div class="zh">先吃青菜（穩定血糖）</div>
+                <div class="id">Makan sayur dulu</div>
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">2</div>
+              <div>
+                <div class="zh">再吃魚、蛋、豆腐、肉（防肌少症）</div>
+                <div class="id">Lalu lauk protein (ikan, telur, tahu, daging)</div>
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">3</div>
+              <div>
+                <div class="zh">最後吃飯、地瓜、南瓜（定時定量）</div>
+                <div class="id">Terakhir nasi / ubi / labu kuning</div>
+              </div>
+            </div>
+          </div>
+          <div class="oil-note">
+            <strong>★ 每餐青菜起鍋淋 1 茶匙好油（橄欖油/芝麻油）</strong><br/>
+            <em>Teteskan 1 sendok teh minyak zaitun / wijen ke sayuran.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Prohibitions -->
+      <div class="sec-title">
+        <span>三、絕對禁止（5 大紅線）</span>
+        <span class="id-text">5 Larangan Keras (Dilarang!)</span>
+      </div>
+      <div class="ban-grid">
+        <div class="ban-item">
+          <div class="ban-x">✕</div>
+          <div class="ban-zh">不可加糖</div>
+          <div class="ban-id">Jangan pakai gula</div>
+        </div>
+        <div class="ban-item">
+          <div class="ban-x">✕</div>
+          <div class="ban-zh">不用甜醬油</div>
+          <div class="ban-id">Jangan pakai kecap manis</div>
+        </div>
+        <div class="ban-item">
+          <div class="ban-x">✕</div>
+          <div class="ban-zh">不可勾芡</div>
+          <div class="ban-id">Jangan pakai maizena / kuah kental</div>
+        </div>
+        <div class="ban-item">
+          <div class="ban-x">✕</div>
+          <div class="ban-zh">不煎不油炸</div>
+          <div class="ban-id">Jangan digoreng (kukus / rebus saja)</div>
+        </div>
+        <div class="ban-item">
+          <div class="ban-x">✕</div>
+          <div class="ban-zh">水果不打汁</div>
+          <div class="ban-id">Buah jangan dijus (maks ½ jambu)</div>
+        </div>
+      </div>
+
+      <!-- Hypoglycemia Emergency -->
+      <div class="emergency">
+        <div class="emergency-head">
+          <div class="title">⚠️ 緊急處理：低血糖徵兆 / DARURAT: Gula Darah Terlalu Rendah</div>
+          <div class="phone">家屬電話 / Telp Keluarga：________________________</div>
+        </div>
+        <div class="emergency-body">
+          <div>
+            <strong>症狀 / Gejala：</strong>阿嬤突然<strong>冒冷汗、手抖、頭暈、無力、講話不清</strong>。<br/>
+            <em>Nenek tiba-tiba keringat dingin, gemetar, pusing, lemas, bicara tidak jelas.</em>
+          </div>
+          <div>
+            <strong>處理 / Tindakan：</strong>① 立刻量血糖 ② 若清醒，馬上給 <strong>3 顆糖果或半杯溫糖水</strong> ③ <strong>立刻打電話給家屬</strong>。<br/>
+            <em>1. Cek gula darah. 2. Jika sadar, beri 3 permen / ½ gelas air gula. 3. Segera telepon keluarga!</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingredient Dictionary -->
+      <div class="sec-title">
+        <span>四、菜單食材中印對照表（買菜／備料用）</span>
+        <span class="id-text">Daftar Bahan Makanan (Belanja &amp; Masak)</span>
+      </div>
+      <table class="ing-table">
+        <thead>
+          <tr>
+            <th style="width: 11%;">類別</th>
+            <th style="width: 26%;">中文名稱</th>
+            <th style="width: 34%;">印尼文 Bahasa Indonesia</th>
+            <th style="width: 29%;">備料提醒 Catatan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="cat-tag">主食</span></td>
+            <td><strong>地瓜 / 糙米 / 藜麥 / 小米</strong></td>
+            <td>Ubi jalar / Beras merah / Quinoa / Millet</td>
+            <td>先泡軟煮爛 (Rendam dulu, masak empuk)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">主食</span></td>
+            <td><strong>南瓜泥</strong>（屬澱粉主食）</td>
+            <td>Labu kuning kukus (halus)</td>
+            <td>有南瓜就不配飯/地瓜 (Pengganti nasi!)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蛋白</span></td>
+            <td><strong>蒸蛋 / 茶碗蒸</strong></td>
+            <td>Telur kukus</td>
+            <td>口感滑嫩好吞嚥 (Masak lembut)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蛋白</span></td>
+            <td><strong>蛋豆腐 / 嫩豆腐 / 豆干</strong></td>
+            <td>Tahu telur / Tahu sutra / Tahu kering padat</td>
+            <td>切小塊方便夾取 (Potong kecil)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蛋白</span></td>
+            <td><strong>未炸豆包</strong>（生豆包）</td>
+            <td>Kulit tahu segar (<strong>TIDAK digoreng</strong>)</td>
+            <td>勿買油炸豆皮 (Bukan kulit tahu goreng)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蛋白</span></td>
+            <td><strong>蒸魚 / 蒸肉片（雞或豬）</strong></td>
+            <td>Ikan kukus / Daging kukus (ayam / babi tanpa lemak)</td>
+            <td>去骨去皮切薄片 (Tanpa tulang &amp; kulit)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蛋白</span></td>
+            <td><strong>鹹蛋 / 皮蛋</strong></td>
+            <td>Telur asin / Telur pitan</td>
+            <td>鹹蛋每次限 <strong>1/4 顆</strong> (Maks ¼ butir!)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蔬菜</span></td>
+            <td><strong>花椰菜 / 高麗菜 / 菠菜 / 地瓜葉</strong></td>
+            <td>Brokoli / Kol / Bayam / Daun ubi</td>
+            <td>可輪替絲瓜/冬瓜防脹氣 (Ganti sayur empuk)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">蔬菜</span></td>
+            <td><strong>番茄 / 蘆筍 / 豆芽 / 胡蘿蔔 / 蘑菇 / 海帶</strong></td>
+            <td>Tomat / Asparagus / Tauge / Wortel / Jamur / Rumput laut</td>
+            <td>煮軟後淋 1 茶匙好油 (Tetes 1 sdt minyak)</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">果飲</span></td>
+            <td><strong>芭樂 / 無糖豆漿</strong></td>
+            <td>Jambu biji / Susu kedelai <strong>TANPA GULA</strong></td>
+            <td>芭樂去籽切薄片，一天最多 1～2 次</td>
+          </tr>
+          <tr>
+            <td><span class="cat-tag">調味</span></td>
+            <td><strong>蒜頭 / 屏東薄鹽醬油 / 橄欖油</strong></td>
+            <td>Bawang putih / Kecap asin (sedikit) / Minyak zaitun</td>
+            <td><strong>絕不可用甜醬油</strong> (Bukan kecap manis!)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <span>★ 每餐上桌前請拍照傳 LINE 回報家屬（Foto makanan sebelum disajikan &amp; kirim ke LINE）</span>
+      <span>80 歲高齡糖尿病穩糖照護版</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 7-DAY BILINGUAL MENU ==================== -->
+  <div class="page" id="page-menu">
+    <div>
+      <div class="header">
+        <div class="header-title">
+          <h1>阿嬤每週 7 天循環菜單（四週輪替）</h1>
+          <div class="sub-id">Menu 7 Hari Berulang untuk Nenek (Siklus 4 Minggu)</div>
+        </div>
+        <div class="header-badge">
+          第 2 頁／共 2 頁<br/>Halaman 2 / 2
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div class="rule-pill">
+          <div class="r-zh">① 全程蒸／水煮（不煎不炒不炸）</div>
+          <div class="r-id">Hanya dikukus / direbus (JANGAN digoreng)</div>
+        </div>
+        <div class="rule-pill">
+          <div class="r-zh">② 每餐蔬菜淋 1 茶匙橄欖油／芝麻油</div>
+          <div class="r-id">Teteskan 1 sdt minyak zaitun/wijen di sayur</div>
+        </div>
+        <div class="rule-pill">
+          <div class="r-zh">③ 準時開飯＋餐前拍照傳 LINE</div>
+          <div class="r-id">Makan tepat waktu + Foto kirim ke LINE</div>
+        </div>
+      </div>
+
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th style="width: 10%;">星期<span class="th-id">Hari</span></th>
+            <th style="width: 28%;">早餐<span class="th-id">Makan Pagi</span></th>
+            <th style="width: 31%;">午餐<span class="th-id">Makan Siang</span></th>
+            <th style="width: 31%;">晚餐<span class="th-id">Makan Malam</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Mon -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週一</span><span class="day-id">Senin</span></td>
+            <td>
+              <div class="m-zh">地瓜半條＋蒸蛋＋蒸花椰菜＋豆干＋無糖豆漿</div>
+              <div class="m-id">½ Ubi kukus + Telur kukus + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">糙米飯半碗＋蒸魚＋燙青菜＋皮蛋豆腐＋海帶番茄湯</div>
+              <div class="m-id">½ Nasi merah + Ikan kukus + Sayur rebus + Tahu pitan + Sup rumput laut tomat</div>
+            </td>
+            <td>
+              <div class="m-zh"><span class="hl">地瓜半條</span>＋蛋豆腐＋蒸花椰菜＋未炸豆包＋芭樂半顆＋高麗菜蘑菇湯</div>
+              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Kulit tahu segar + ½ Jambu biji + Sup kol jamur</div>
+            </td>
+          </tr>
+          <!-- Tue -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週二</span><span class="day-id">Selasa</span></td>
+            <td>
+              <div class="m-zh">小米飯/粥半碗＋豆干＋蒸花椰菜＋番茄＋芭樂半顆＋無糖豆漿</div>
+              <div class="m-id">½ Millet + Tahu kering + Brokoli + Tomat + ½ Jambu biji + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">藜麥飯半碗＋蛋豆腐＋燙青菜＋未炸豆包＋菠菜蛋花湯</div>
+              <div class="m-id">½ Nasi quinoa + Tahu telur + Sayur rebus + Kulit tahu segar + Sup bayam telur</div>
+            </td>
+            <td>
+              <div class="m-zh"><span class="hl">南瓜泥半碗(無地瓜)</span>＋蒸肉片＋燙青菜＋番茄豆腐蔬菜湯</div>
+              <div class="m-id">½ Labu kuning halus (tanpa ubi) + Daging kukus + Sayur rebus + Sup tomat tahu</div>
+            </td>
+          </tr>
+          <!-- Wed -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週三</span><span class="day-id">Rabu</span></td>
+            <td>
+              <div class="m-zh">藜麥半碗＋茶碗蒸＋蒸花椰菜＋芭樂半顆＋無糖豆漿</div>
+              <div class="m-id">½ Quinoa + Telur kukus + Brokoli + ½ Jambu biji + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">糙米飯半碗＋嫩豆腐＋<span class="hl">鹹蛋1/4顆</span>＋蒸青菜胡蘿蔔＋海帶湯</div>
+              <div class="m-id">½ Nasi merah + Tahu sutra + ¼ Telur asin + Sayur &amp; wortel + Sup rumput laut</div>
+            </td>
+            <td>
+              <div class="m-zh"><span class="hl">糙米/白飯半碗</span>＋蛋豆腐＋蒸青菜＋未炸豆包＋蘆筍番茄湯</div>
+              <div class="m-id">½ Nasi + Tahu telur + Sayur kukus + Kulit tahu segar + Sup asparagus tomat</div>
+            </td>
+          </tr>
+          <!-- Thu -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週四</span><span class="day-id">Kamis</span></td>
+            <td>
+              <div class="m-zh">地瓜半條＋蛋豆腐＋蒸花椰菜＋番茄＋無糖豆漿</div>
+              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Tomat + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">小米飯半碗＋蒸魚＋蒸青菜＋未炸豆包＋番茄豆芽湯</div>
+              <div class="m-id">½ Millet + Ikan kukus + Sayur kukus + Kulit tahu segar + Sup tomat tauge</div>
+            </td>
+            <td>
+              <div class="m-zh"><span class="hl">南瓜泥半碗(無飯)</span>＋蒸肉片＋燙青菜＋芭樂半顆＋高麗菜番茄海帶湯</div>
+              <div class="m-id">½ Labu halus (tanpa nasi) + Daging kukus + Sayur rebus + ½ Jambu + Sup kol tomat rumput laut</div>
+            </td>
+          </tr>
+          <!-- Fri -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週五</span><span class="day-id">Jumat</span></td>
+            <td>
+              <div class="m-zh">藜麥半碗＋蒸蛋＋燙花椰菜＋未炸豆包＋無糖豆漿</div>
+              <div class="m-id">½ Quinoa + Telur kukus + Brokoli + Kulit tahu segar + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh"><span class="hl">糙米/白飯半碗</span>＋舒肥/蒸肉片＋蒸青菜＋皮蛋豆腐＋蘆筍番茄湯</div>
+              <div class="m-id">½ Nasi + Daging kukus lembut + Sayur kukus + Tahu pitan + Sup asparagus tomat</div>
+            </td>
+            <td>
+              <div class="m-zh">地瓜半條＋蒸魚/肉片＋茶碗蒸＋燙青菜＋芭樂半顆＋豆腐蔬菜湯</div>
+              <div class="m-id">½ Ubi kukus + Ikan/Daging kukus + Telur kukus + Sayur + ½ Jambu + Sup tahu sayur</div>
+            </td>
+          </tr>
+          <!-- Sat -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週六</span><span class="day-id">Sabtu</span></td>
+            <td>
+              <div class="m-zh">地瓜半條＋蒸蛋/豆腐＋蒸花椰菜＋豆干＋無糖豆漿</div>
+              <div class="m-id">½ Ubi kukus + Telur/Tahu + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">藜麥飯半碗＋蒸魚＋地瓜葉＋未炸豆包＋<span class="hl">鹹蛋1/4顆</span>＋海帶番茄湯</div>
+              <div class="m-id">½ Quinoa + Ikan kukus + Daun ubi + Kulit tahu segar + ¼ Telur asin + Sup rumput laut tomat</div>
+            </td>
+            <td>
+              <div class="m-zh">糙米飯半碗＋蒸肉片＋燙青菜＋未炸豆包＋芭樂半顆＋蘑菇番茄湯</div>
+              <div class="m-id">½ Nasi merah + Daging kukus + Sayur rebus + Kulit tahu segar + ½ Jambu + Sup jamur tomat</div>
+            </td>
+          </tr>
+          <!-- Sun -->
+          <tr>
+            <td class="day-cell"><span class="day-zh">週日</span><span class="day-id">Minggu</span></td>
+            <td>
+              <div class="m-zh"><span class="hl">地瓜半條</span>＋蛋豆腐＋蒸花椰菜＋豆干＋無糖豆漿</div>
+              <div class="m-id">½ Ubi kukus + Tahu telur + Brokoli + Tahu kering + Susu kedelai tanpa gula</div>
+            </td>
+            <td>
+              <div class="m-zh">小米飯半碗＋蒸豆腐＋皮蛋豆腐＋煮菠菜＋芭樂半顆＋番茄蔬菜湯</div>
+              <div class="m-id">½ Millet + Tahu kukus + Tahu pitan + Bayam rebus + ½ Jambu + Sup tomat sayur</div>
+            </td>
+            <td>
+              <div class="m-zh">地瓜半條＋蒸/烤魚＋未炸豆包＋煮蘆筍＋海帶湯</div>
+              <div class="m-id">½ Ubi kukus + Ikan kukus/panggang + Kulit tahu segar + Asparagus + Sup rumput laut</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bottom Tips Box -->
+    <div>
+      <div style="margin-top: 8px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 6px; padding: 7px 10px; font-size: 10.5px; line-height: 1.45;">
+        <strong style="color: #92400e;">★ 湯品輪替與彈性替換（Contoh Sup &amp; Penggantian）：</strong><br/>
+        • <strong>清湯範例</strong>：海帶湯（加豆腐/番茄/蘑菇/胡蘿蔔）、番茄蔬菜湯（番茄＋花椰菜＋高麗菜＋豆腐＋蘆筍），僅用<strong>蒜頭＋少許屏東薄鹽醬油</strong>提味，不勾芡不加糖。<br/>
+        <em style="color: #78350f;">Sup: Sup rumput laut atau sup tomat sayur (tahu, kol, brokoli, jamur, asparagus). Bumbu hanya bawang putih &amp; sedikit kecap asin, tanpa gula &amp; maizena.</em><br/>
+        • <strong>彈性替換</strong>：花椰菜可與絲瓜、冬瓜、大黃瓜、菠菜、地瓜葉輪替防脹氣；蒸肉片可用去皮雞腿肉或魚肉替換（<em>Brokoli boleh diganti oyong/labu air/bayam; daging babi boleh diganti ayam tanpa kulit atau ikan</em>）。
+      </div>
+      <div class="footer">
+        <span>服藥提醒：飯前藥／胰島素時間 ______________ ｜ 飯後藥時間 ______________</span>
+        <span>第 2 頁／共 2 頁（A4 彩色／黑白列印皆清晰）</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
